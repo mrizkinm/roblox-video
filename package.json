@@ -1,0 +1,26 @@
+{
+  "name": "roblox-shorts-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts RobloxShortsEpisode out/ep01.mp4 --props=./src/episodes/ep01.json",
+    "typecheck": "tsc --noEmit",
+    "generate:audio": "node scripts/generate-audio.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.6.0",
+    "@remotion/three": "4.0.551",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.551",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.551",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "0.180.0",
+    "typescript": "^5.9.3"
+  }
+}
