@@ -31,7 +31,7 @@ export const CameraRig = ({shot}: {shot: Shot}) => {
   useLayoutEffect(() => {
     const [x, y, z] = lerpPosition(shot.from, shot.to, progress);
     camera.position.set(x + Math.sin(seconds * 1.3) * 0.024, y + Math.sin(seconds * 2) * 0.032, z);
-    camera.lookAt(...shot.lookAt);
+    camera.lookAt(...lerpPosition(shot.lookAt, shot.lookAtTo ?? shot.lookAt, progress));
     if (camera instanceof PerspectiveCamera) {
       camera.fov = shot.fov ?? 40;
       camera.updateProjectionMatrix();

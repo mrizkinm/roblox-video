@@ -19,6 +19,7 @@ const placements: Record<Zone, Partial<Record<PropId, Placement>>> = {
   street_mart: {shoes: {position: [0.8, 0, 0.73]}, toyTrain: {position: [-0.84, 0, 1.28], yaw: 0.54}},
   bridge_village: {toyTrain: {position: [-0.47, 0, 1.11], yaw: 0.48}, bed: {position: [-2.6, 0, -1.46]}},
   recycling_plant: {fridge: {position: [-1.35, 0, 0.05], yaw: 0.24}},
+  guard_post: {},
 };
 
 const models = {bed: Bed, fridge: Fridge, shoes: Shoes, toyTrain: ToyTrain, digitalClock: DigitalClock};
@@ -42,7 +43,7 @@ export const LivingProps = ({shot}: {shot: Shot}) => {
     const travel = active && shot.zone === 'street_mart' && id === 'toyTrain' ? shotTime * 0.24 : 0;
     return (
       <group key={id} position={[x + travel, y + bounce, z]} rotation={[0, yaw, roll]}>
-        <Model motion={motion} />
+        {id === 'digitalClock' ? <DigitalClock /> : <Model motion={motion} />}
       </group>
     );
   });

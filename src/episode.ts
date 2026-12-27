@@ -1,4 +1,4 @@
-export const zones = ['bedroom', 'street_mart', 'bridge_village', 'recycling_plant'] as const;
+export const zones = ['bedroom', 'street_mart', 'bridge_village', 'recycling_plant', 'guard_post'] as const;
 export const propIds = ['bed', 'fridge', 'shoes', 'toyTrain', 'digitalClock'] as const;
 export const faceIds = ['neutral', 'surprised', 'worried', 'happy'] as const;
 
@@ -16,14 +16,17 @@ export type Shot = {
   from: Vec3;
   to: Vec3;
   lookAt: Vec3;
+  lookAtTo?: Vec3;
   fov?: number;
   timestamp?: string;
-  actor?: {
-    from: Vec3;
-    to?: Vec3;
-    yaw?: number;
-    action?: 'idle' | 'walk' | 'react' | 'wave';
-  };
+  actor?: Actor | null;
+};
+
+export type Actor = {
+  from: Vec3;
+  to?: Vec3;
+  yaw?: number;
+  action?: 'idle' | 'walk' | 'react' | 'wave' | 'reach';
 };
 
 export type AudioCue = {
@@ -36,12 +39,13 @@ export type AudioCue = {
 
 export type Episode = {
   episodeId: string;
+  story?: 'battery-delivery' | 'bazaar-orders' | 'bag-mixup';
   fps: number;
   durationInSeconds: number;
   audio?: {vo?: AudioCue[]; bgm?: AudioCue[]; sfx?: AudioCue[]};
   shots: Shot[];
   expressions: {at: number; face: Face}[];
-  subtitles: {start: number; end: number; text: string; accent?: string}[];
+  subtitles: {start: number; end: number; text: string; accent?: string; speaker?: string}[];
 };
 
 export const atFrame = (seconds: number, fps: number) => Math.round(seconds * fps);
@@ -80,7 +84,7 @@ export function episodeDuration(episode: Episode) {
         !shot.activeProps.every((id) => propIds.includes(id))) {
       throw new Error(`ID, zona, atau activeProps shot "${shot.id}" tidak valid.`);
     }
-    const vectors = [shot.from, shot.to, shot.lookAt, shot.actor?.from, shot.actor?.to];
+    const vectors = [shot.from, shot.to, shot.lookAt, shot.lookAtTo, shot.actor?.from, shot.actor?.to];
     if (vectors.slice(0, 3).some((vector) => !vector) ||
         vectors.some((vector) => vector && (vector.length !== 3 || !vector.every(Number.isFinite)))) {
       throw new Error(`Shot "${shot.id}" memerlukan koordinat [x, y, z] yang valid.`);

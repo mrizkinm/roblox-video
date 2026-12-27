@@ -136,14 +136,14 @@ const BridgeVillage = () => (
   </group>
 );
 
-const RecyclingPlant = () => {
+const RecyclingPlant = ({staged = false}: {staged?: boolean}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const time = frame / fps;
   const amber = Math.floor(time * 3) % 2 === 0;
   return (
     <group>
-      <Box size={[15, 0.2, 15]} position={[0, -0.1, 0.9]} color="#747485" radius={0} />
+      {!staged && <Box size={[15, 0.2, 15]} position={[0, -0.1, 0.9]} color="#747485" radius={0} />}
       <Box size={[12, 5.1, 0.44]} position={[0, 2.55, -4.42]} color="#555e78" castShadow />
       <Box size={[5.8, 4.12, 0.32]} position={[0, 2.1, -4.131]} color="#37445e" castShadow />
       {Array.from({length: 13}, (_, i) => (
@@ -156,7 +156,7 @@ const RecyclingPlant = () => {
       <Box size={[0.86, 0.3, 0.16]} position={[0, 4.42, -4.05]} color="#283951" />
       <Box size={[0.24, 0.2, 0.063]} position={[-0.218, 4.42, -3.941]} color="#fc5d60" glow={amber ? 0.16 : 1.4} />
       <Box size={[0.24, 0.2, 0.063]} position={[0.218, 4.42, -3.941]} color="#ffcc65" glow={amber ? 1.4 : 0.16} />
-      <group position={[1.85, 0, -0.77]} rotation={[0, 0.47, 0]}>
+      {!staged && <group position={[1.85, 0, -0.77]} rotation={[0, 0.47, 0]}>
         <Box size={[1.31, 0.24, 4.1]} position={[0, 0.51, 0]} color="#446170" castShadow />
         <Box size={[1.03, 0.11, 3.98]} position={[0, 0.67, 0]} color="#232f43" />
         {[-0.57, 0.57].map((x) => (
@@ -169,7 +169,7 @@ const RecyclingPlant = () => {
         {[-1.48, 1.48].map((z) => (
           <Box key={z} size={[0.97, 0.48, 0.32]} position={[0, 0.24, z]} color="#49556a" castShadow />
         ))}
-      </group>
+      </group>}
       <HangingLight position={[-1.65, 3.48, -1.5]} />
     </group>
   );
@@ -180,9 +180,10 @@ const sets = {
   street_mart: StreetMart,
   bridge_village: BridgeVillage,
   recycling_plant: RecyclingPlant,
+  guard_post: RecyclingPlant,
 };
 
-export const NightEnvironment = ({shot}: {shot: Shot}) => {
+export const NightEnvironment = ({shot, staged = false}: {shot: Shot; staged?: boolean}) => {
   const Set = sets[shot.zone];
   const [x, , z] = shot.lookAt;
   return (
@@ -195,8 +196,8 @@ export const NightEnvironment = ({shot}: {shot: Shot}) => {
         shadow-mapSize={[1024, 1024]} shadow-camera-left={-6} shadow-camera-right={6}
         shadow-camera-top={6} shadow-camera-bottom={-6} shadow-normalBias={0.035} />
       <pointLight position={[x + 0.45, 3.5, z + 2.5]} color={practical} intensity={29} distance={10} />
-      <Set />
-      <LivingProps shot={shot} />
+      <Set staged={staged} />
+      {!staged && <LivingProps shot={shot} />}
     </>
   );
 };

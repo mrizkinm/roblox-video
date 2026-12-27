@@ -37,13 +37,19 @@ export const TextPanel = ({
 }: {
   text: string; position: Vec3; width: number; height: number; color: string; font: string; glow?: number;
 }) => {
-  const texture = useMemo(() => canvasTexture(768, 256, (ctx) => {
-    ctx.font = font;
+  const texture = useMemo(() => canvasTexture(Math.max(128, Math.round(256 * width / height)), 256, (ctx) => {
+    const canvasWidth = ctx.canvas.width;
+    const family = font.includes('monospace') ? 'monospace' : '"Fredoka", sans-serif';
+    const weight = font.includes('monospace') ? 800 : 600;
+    let size = 176;
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    size *= Math.min(1, (canvasWidth - 24) / Math.max(1, ctx.measureText(text).width));
+    ctx.font = weight + ' ' + size + 'px ' + family;
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'center';
     ctx.fillStyle = color;
-    ctx.fillText(text, 384, 137, 728);
-  }), [text, color, font]);
+    ctx.fillText(text, canvasWidth / 2, 135);
+  }), [text, color, font, width, height]);
 
   useEffect(() => () => texture.dispose(), [texture]);
 

@@ -3,6 +3,10 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConf
 import {CameraRig} from './components/CameraRig';
 import {NightEnvironment} from './components/NightEnvironment';
 import {RobloxR6Character} from './components/RobloxR6Character';
+import {BatteryStory} from './components/BatteryStory';
+import {BazaarStory} from './components/BazaarStory';
+import {BagMixupStory} from './components/BagMixupStory';
+import {VideoFonts} from './components/VideoFonts';
 import {activeInterval, atFrame, expressionAt, type Episode} from './episode';
 
 const camera = {near: 0.1, far: 100, fov: 40} as const;
@@ -29,13 +33,21 @@ export const RobloxShortsScene = (episode: Episode) => {
   const shot = activeInterval(episode.shots, frame, fps) ?? episode.shots[0];
   const subtitle = activeInterval(episode.subtitles, frame, fps);
   const face = expressionAt(episode, frame, fps);
+  const staged = episode.story === 'battery-delivery';
+  const mixup = episode.story === 'bag-mixup';
+  const atBazaar = mixup || episode.story === 'bazaar-orders';
 
   return (
-    <AbsoluteFill style={{backgroundColor: '#132038', color: '#fff6db', fontFamily: 'Arial, sans-serif'}}>
+    <VideoFonts>
+    <AbsoluteFill style={{backgroundColor: atBazaar ? '#abdfff' : '#132038', color: '#fff6db', fontFamily: 'Nunito, sans-serif'}}>
       <ThreeCanvas width={width} height={height} dpr={1} camera={camera} shadows>
         <CameraRig shot={shot} />
-        <NightEnvironment shot={shot} />
-        <RobloxR6Character shot={shot} face={face} />
+        {mixup ? <BagMixupStory shot={shot} dimasFace={face} subtitle={subtitle} />
+          : atBazaar ? <BazaarStory shot={shot} dimasFace={face} subtitle={subtitle} /> : <>
+          <NightEnvironment shot={shot} staged={staged} />
+          {staged && <BatteryStory shot={shot} />}
+          {shot.actor !== null && <RobloxR6Character shot={shot} face={face} />}
+        </>}
       </ThreeCanvas>
       {shot.timestamp && (
         <div style={{
@@ -48,7 +60,20 @@ export const RobloxShortsScene = (episode: Episode) => {
           {shot.timestamp}
         </div>
       )}
-      {subtitle && (
+      {subtitle && (atBazaar ? (
+        <div style={{
+          position: 'absolute', bottom: 125, left: 105, right: 105, textAlign: 'center',
+          fontSize: 57, fontWeight: 800, lineHeight: 1.2, letterSpacing: -0.4, textWrap: 'balance', color: '#fffaf0',
+        }}>
+          <div style={{
+            display: 'inline-block', maxWidth: '100%', padding: '18px 32px 24px', borderRadius: 24,
+            background: 'rgba(32, 43, 62, 0.94)', boxShadow: '0 6px 18px rgba(31, 31, 45, 0.16)',
+          }}>
+            {subtitle.speaker && <div style={{fontSize: 29, fontWeight: 700, color: '#ffcf79', marginBottom: 8, letterSpacing: 0.5}}>{subtitle.speaker}</div>}
+            {subtitle.text}
+          </div>
+        </div>
+      ) : (
         <div style={{
           position: 'absolute', bottom: 305, left: 88, right: 88, textAlign: 'center',
           fontSize: 104, fontWeight: 900, letterSpacing: -2, lineHeight: 0.98,
@@ -58,8 +83,9 @@ export const RobloxShortsScene = (episode: Episode) => {
         }}>
           {subtitle.text}{subtitle.accent && <> <span style={{color: '#fff6db'}}>{subtitle.accent}</span></>}
         </div>
-      )}
+      ))}
       <EpisodeAudio audio={episode.audio} />
     </AbsoluteFill>
+    </VideoFonts>
   );
 };
