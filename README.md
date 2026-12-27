@@ -1,33 +1,90 @@
-# Roblox Shorts 3D
+# Serial Dimas
 
-Template Remotion untuk video vertikal 1080 × 1920. Preview Episode 1 di Studio adalah **Tasnya Ketuker!**, animatik 88 detik dengan 14 shot pada 30 fps. Dialog tampil sebagai subtitle dengan efek suara. Naskah dan arahan kamera tersedia di [storyboard](STORYBOARD-02.md).
+Serial komedi animasi pendek tentang kehidupan sehari-hari di Indonesia, dibuat dengan React, Remotion, React Three Fiber, dan Three.js. Dimas menjadi tokoh utama tetap bersama kakaknya Fikri dan tetangga mereka, Bu Rini.
 
-## Preview dan render
+## Episode 1 — Tasnya Ketuker!
+
+Episode default berdurasi **88 detik** dengan **14 shot**, dalam format vertikal **1080 × 1920 pada 30 fps**.
+
+Dua tas kain berisi es dan kupon undian tertukar di bazar RT. Dimas mencari Bu Rini melewati pos tari dan panggung, lalu mengakui kesalahannya sebelum mengembalikan kedua titipan. Penjepit kuning menandai tas es dan biru menandai tas kupon.
+
+Preview mencakup bazar pagi terang, lapak es, pos tari, lorong, panggung, penari cilik, dan warga. Kamera memakai sudut depan, diagonal, detail atas meja, tracking, dan pandangan dari panggung. Model manusia prosedural mengikuti ciri desain karakter yang disepakati.
+
+Dialog tampil sebagai subtitle dengan nama pembicara dan efek suara. Rekaman dialog belum tersedia. Nunito dipakai untuk subtitle dan Fredoka untuk papan serta label, dengan font lokal di `public/fonts/`.
+
+Cerita dan timing tersedia di [STORYBOARD-02.md](STORYBOARD-02.md). Aturan kreatif, animasi, kamera, dan workflow tersedia di [AGENTS.md](AGENTS.md).
+
+## Menjalankan preview
+
+Gunakan Node.js dan npm, lalu jalankan dari folder proyek.
 
 ```sh
 npm ci
 npm start
 ```
 
-Pilih komposisi **RobloxShortsEpisode** di Remotion Studio. Untuk membuat MP4:
+Di PowerShell, gunakan ekstensi `.cmd` jika eksekusi skrip npm dibatasi.
 
-```sh
-npx remotion render src/index.ts RobloxShortsEpisode out/ep01.mp4 --props=./src/episodes/ep01.json
+```powershell
+npm.cmd start -- --port=3128 --no-open
 ```
 
-## Membuat episode
+Buka alamat Studio dari terminal dan pilih **RobloxShortsEpisode**. Untuk port contoh di atas, buka [localhost:3128](http://localhost:3128). Jika port terpakai, pilih port lain atau hilangkan argumen port.
 
-Salin `src/episodes/ep01.json`, ubah datanya, lalu arahkan `--props` ke file baru. JSON dikirim sebagai props langsung ke komposisi. Semua waktu menggunakan detik dan dibulatkan ke frame terdekat. Rentang memakai `start` inklusif dan `end` eksklusif. Field `story: "bag-mixup"` mengaktifkan set bazar, pos tari, panggung, dan koreografi berdasarkan ID shot. Hapus field tersebut untuk memakai properti bawaan zona saat membuat cerita baru. Pilihan `"bazaar-orders"` dan `"battery-delivery"` tersedia untuk konfigurasi animatik sebelumnya.
+## Struktur proyek
 
-| Field | Nilai |
+| File atau folder | Fungsi |
 | --- | --- |
-| `episodeId`, `fps`, `durationInSeconds` | ID episode, frame per detik, dan durasi komposisi. |
-| `shots` | Urutkan dari detik 0 sampai akhir episode tanpa celah. Setiap shot memilih `zone`, `activeProps`, posisi kamera `from` dan `to`, serta target `lookAt`. `lookAtTo`, `fov`, dan `timestamp` opsional. |
-| `shots[].actor` | Posisi awal `from`, posisi akhir opsional `to`, `yaw` dalam radian, dan `action` berupa `idle`, `walk`, `react`, `wave`, atau `reach`. Gunakan `null` untuk menyembunyikan karakter bawaan. Semua vektor memakai urutan `[x, y, z]`. |
-| `expressions` | Cue `{ "at": 4, "face": "worried" }`. Wajah bertahan sampai cue berikutnya. Pilihan lain berupa `neutral`, `surprised`, dan `happy`. |
-| `subtitles` | Cue `{ "start": 0, "end": 1.2, "text": "Mas, titip satu, ya.", "speaker": "Bu Rini" }`. Nama pembicara opsional. |
-| `audio` | Track opsional `vo`, `bgm`, dan `sfx`. Tiap track berisi cue dengan `src` relatif terhadap `public/`, serta `start`, `end`, `volume` (0–1), dan `loop` yang opsional. |
+| `src/Root.tsx` | Mendaftarkan komposisi dan metadata durasi. |
+| `src/episodes/ep01.json` | Episode default, timing shot, kamera, subtitle, ekspresi, dan cue audio. |
+| `src/RobloxShortsScene.tsx` | Menggabungkan scene 3D, subtitle, dan audio. |
+| `src/components/BagMixupStory.tsx` | Koreografi Tasnya Ketuker!, perpindahan tokoh, dan tas. |
+| `src/components/BagMixupVenues.tsx` | Panggung, pos tari, kupon, mikrofon, dan properti pendukung. |
+| `src/components/BazaarPeople.tsx` | Model manusia, wajah, kaki, dan lengan. |
+| `src/components/BazaarCast.ts` | Identitas pemeran dan fungsi pose serta pegangan. |
+| `src/components/BagHandling.ts` | Gerakan ambil, letak, dan serah tas. |
+| `src/components/BazaarSet.tsx` | Set bazar, lapak, tas, es, dan properti. |
+| `src/components/CameraRig.tsx` | Kamera dan target pandang per shot. |
+| `src/components/Shapes.tsx` | Geometri dasar dan tekstur tulisan. |
+| `src/components/VideoFonts.tsx` | Memuat font lokal sebelum menampilkan scene. |
+| `public/fonts/` | Font dan lisensi Nunito serta Fredoka. |
+| `public/audio/` | Efek suara dan musik contoh yang tersedia. |
+| `out/` | Hasil pengecekan frame dan keluaran lokal yang diabaikan Git. |
 
-Zona yang tersedia adalah `bedroom`, `street_mart`, `bridge_village`, `recycling_plant`, dan `guard_post`. ID properti bawaan adalah `bed`, `fridge`, `shoes`, `toyTrain`, dan `digitalClock`. Masukkan ID ke `activeProps` agar properti bawaan melompat dan bergoyang pada shot tersebut.
+## Mengubah episode
 
-Jalankan `npm run generate:audio` untuk membuat ulang WAV contoh dan `npm run typecheck` untuk memeriksa TypeScript.
+Semua waktu di JSON memakai detik dan dibulatkan ke frame terdekat. Rentang memakai `start` inklusif dan `end` eksklusif. Shot harus berurutan dan menutup seluruh durasi.
+
+| Field | Penggunaan |
+| --- | --- |
+| `episodeId`, `fps`, `durationInSeconds` | Identitas dan metadata episode. |
+| `story` | `bag-mixup` mengaktifkan koreografi Tasnya Ketuker! |
+| `shots` | ID, timing, zona, posisi kamera `from` dan `to`, serta target `lookAt`. |
+| `shots[].lookAtTo` | Target akhir opsional untuk pergerakan pandang kamera. |
+| `shots[].fov` | Sudut pandang kamera dalam derajat. |
+| `expressions` | Cue `at` dan `face`, dengan pilihan `neutral`, `happy`, `surprised`, atau `worried`. |
+| `subtitles` | Cue `start`, `end`, `speaker`, dan `text`. |
+| `audio` | Track opsional `vo`, `bgm`, dan `sfx`. Path `src` relatif terhadap `public/`. Cue dapat memiliki `start`, `end`, `volume`, dan `loop`. |
+
+Koreografi mengikuti ID shot dalam komponen cerita. Perubahan kamera dan subtitle dapat dilakukan lewat JSON. Untuk cerita atau aksi baru, sesuaikan komponen koreografi beserta JSON-nya.
+
+Komponen cerita sebelumnya tersedia melalui `bazaar-orders` dan `battery-delivery`. Set bawaan mendukung zona `bedroom`, `street_mart`, `bridge_village`, `recycling_plant`, dan `guard_post`. Konfigurasi default saat ini memakai `bag-mixup`.
+
+## Pemeriksaan
+
+```powershell
+npm.cmd run typecheck
+git diff --check
+```
+
+Cocokkan timing dengan storyboard dan periksa cue dialog serta file audio. Periksa frame awal dan akhir shot, arah pandang, perubahan kamera, serta kontak tangan dengan properti. Untuk perubahan animasi, periksa rangkaian frame agar kecepatan dan pergantian pegangan terbaca.
+
+## Ekspor saat diminta
+
+Alur kerja saat ini berfokus pada preview Studio. Saat ekspor MP4 diminta, jalankan perintah berikut.
+
+```powershell
+npm.cmd run render
+```
+
+Perintah ini mengekspor komposisi default dengan props dari `src/episodes/ep01.json` ke `out/ep01.mp4`.
