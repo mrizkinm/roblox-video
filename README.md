@@ -2,17 +2,17 @@
 
 Serial komedi animasi pendek tentang kehidupan sehari-hari di Indonesia, dibuat dengan React, Remotion, React Three Fiber, dan Three.js. Dimas menjadi tokoh utama tetap bersama kakaknya Fikri dan tetangga mereka, Bu Rini.
 
-## Episode 1 — Tasnya Ketuker!
+## Episode aktif — Telur Naik, Pesanan Udah Masuk!
 
-Episode default berdurasi **88 detik** dengan **14 shot**, dalam format vertikal **1080 × 1920 pada 30 fps**.
+Episode default berdurasi **72 detik** dengan **17 shot**, dalam format vertikal **1080 × 1920 pada 30 fps**.
 
-Dua tas kain berisi es dan kupon undian tertukar di bazar RT. Dimas mencari Bu Rini melewati pos tari dan panggung, lalu mengakui kesalahannya sebelum mengembalikan kedua titipan. Penjepit kuning menandai tas es dan biru menandai tas kupon.
+Dimas sudah menjanjikan dua belas nasi telur untuk panitia bazar, tetapi harga eceran telur baru naik. Setelah kios seberang kehabisan stok, Dimas dan Bu Tati patungan membeli baki terakhir. Fikri mengejar waktu untuk menyelesaikan pesanan Bu Rini.
 
-Preview mencakup bazar pagi terang, lapak es, pos tari, lorong, panggung, penari cilik, dan warga. Kamera memakai sudut depan, diagonal, detail atas meja, tracking, dan pandangan dari panggung. Model manusia prosedural mengikuti ciri desain karakter yang disepakati.
+Preview mencakup warung telur, kios sembako, lorong bazar, lapak Fikri, dan warga. Kamera memakai detail atas meja untuk harga dan hitungan, tracking saat Dimas mencari telur, serta framing kelompok untuk reaksi dan penutup.
 
 Dialog tampil sebagai subtitle dengan nama pembicara dan efek suara. Rekaman dialog belum tersedia. Nunito dipakai untuk subtitle dan Fredoka untuk papan serta label, dengan font lokal di `public/fonts/`.
 
-Cerita dan timing tersedia di [STORYBOARD-02.md](STORYBOARD-02.md). Aturan kreatif, animasi, kamera, dan workflow tersedia di [AGENTS.md](AGENTS.md).
+Cerita, timing, dan arahan ekspresi tersedia di [STORYBOARD-03.md](STORYBOARD-03.md). Aturan kreatif, animasi, kamera, dan workflow tersedia di [AGENTS.md](AGENTS.md).
 
 ## Menjalankan preview
 
@@ -38,8 +38,9 @@ Buka alamat Studio dari terminal dan pilih **RobloxShortsEpisode**. Untuk port c
 | `src/Root.tsx` | Mendaftarkan komposisi dan metadata durasi. |
 | `src/episodes/ep01.json` | Episode default, timing shot, kamera, subtitle, ekspresi, dan cue audio. |
 | `src/RobloxShortsScene.tsx` | Menggabungkan scene 3D, subtitle, dan audio. |
-| `src/components/BagMixupStory.tsx` | Koreografi Tasnya Ketuker!, perpindahan tokoh, dan tas. |
-| `src/components/BagMixupVenues.tsx` | Panggung, pos tari, kupon, mikrofon, dan properti pendukung. |
+| `src/components/EggMarketStory.tsx` | Koreografi episode telur, ekspresi, perpindahan tokoh, dan kontak properti. |
+| `src/components/EggMarketSet.tsx` | Warung, kios, telur, papan harga, kemasan makanan, dan peralatan masak. |
+| `src/episodes/tasnya-ketuker.json` | Konfigurasi episode bazar sebelumnya. |
 | `src/components/BazaarPeople.tsx` | Model manusia, wajah, kaki, dan lengan. |
 | `src/components/BazaarCast.ts` | Identitas pemeran dan fungsi pose serta pegangan. |
 | `src/components/BagHandling.ts` | Gerakan ambil, letak, dan serah tas. |
@@ -58,17 +59,18 @@ Semua waktu di JSON memakai detik dan dibulatkan ke frame terdekat. Rentang mema
 | Field | Penggunaan |
 | --- | --- |
 | `episodeId`, `fps`, `durationInSeconds` | Identitas dan metadata episode. |
-| `story` | `bag-mixup` mengaktifkan koreografi Tasnya Ketuker! |
+| `story` | `egg-market` mengaktifkan koreografi Telur Naik, Pesanan Udah Masuk! |
 | `shots` | ID, timing, zona, posisi kamera `from` dan `to`, serta target `lookAt`. |
 | `shots[].lookAtTo` | Target akhir opsional untuk pergerakan pandang kamera. |
 | `shots[].fov` | Sudut pandang kamera dalam derajat. |
 | `expressions` | Cue `at` dan `face`, dengan pilihan `neutral`, `happy`, `surprised`, atau `worried`. |
 | `subtitles` | Cue `start`, `end`, `speaker`, dan `text`. |
+| `editBeats` | Cue aksen edit dengan `at` dalam detik, `style` berupa `punch`, `hit`, atau `whip`, dan `label` opsional. |
 | `audio` | Track opsional `vo`, `bgm`, dan `sfx`. Path `src` relatif terhadap `public/`. Cue dapat memiliki `start`, `end`, `volume`, dan `loop`. |
 
 Koreografi mengikuti ID shot dalam komponen cerita. Perubahan kamera dan subtitle dapat dilakukan lewat JSON. Untuk cerita atau aksi baru, sesuaikan komponen koreografi beserta JSON-nya.
 
-Komponen cerita sebelumnya tersedia melalui `bazaar-orders` dan `battery-delivery`. Set bawaan mendukung zona `bedroom`, `street_mart`, `bridge_village`, `recycling_plant`, dan `guard_post`. Konfigurasi default saat ini memakai `bag-mixup`.
+Komponen cerita sebelumnya masih tersedia. Gunakan `--props=./src/episodes/tasnya-ketuker.json` untuk memuat Tasnya Ketuker! dalam komposisi yang sama.
 
 ## Pemeriksaan
 

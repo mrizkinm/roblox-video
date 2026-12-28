@@ -1,458 +1,773 @@
 {
   "episodeId": "ep01",
-  "story": "bag-mixup",
+  "story": "egg-market",
   "fps": 30,
-  "durationInSeconds": 88,
+  "durationInSeconds": 72,
   "audio": {
     "sfx": [
       {
-        "src": "audio/bounce.wav",
-        "start": 1.15,
-        "volume": 0.13
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 2.7,
-        "volume": 0.14
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 11.19,
-        "volume": 0.12
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 12.67,
-        "volume": 0.15
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 15.11,
-        "volume": 0.14
-      },
-      {
         "src": "audio/chime.wav",
-        "start": 17.13,
-        "volume": 0.22
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 24.98,
-        "volume": 0.13
-      },
-      {
-        "src": "audio/chime.wav",
-        "start": 28.19,
-        "volume": 0.43
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 35.08,
-        "volume": 0.11
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 36.28,
-        "volume": 0.11
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 42.19,
-        "volume": 0.11
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 48.61,
-        "volume": 0.14
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 51.96,
-        "volume": 0.12
-      },
-      {
-        "src": "audio/bounce.wav",
-        "start": 57.17,
-        "volume": 0.16
-      },
-      {
-        "src": "audio/chime.wav",
-        "start": 60.39,
+        "start": 0.3,
         "volume": 0.18
       },
       {
-        "src": "audio/bounce.wav",
-        "start": 65.23,
-        "volume": 0.16
+        "src": "audio/egg-tap.wav",
+        "start": 1.48,
+        "volume": 0.72
       },
       {
-        "src": "audio/bounce.wav",
-        "start": 67.11,
-        "volume": 0.14
+        "src": "audio/egg-tap.wav",
+        "start": 2.58,
+        "volume": 0.72
       },
       {
-        "src": "audio/bounce.wav",
-        "start": 71.74,
-        "volume": 0.2
+        "src": "audio/edit-hit.wav",
+        "start": 2.58,
+        "volume": 0.41
       },
       {
         "src": "audio/chime.wav",
-        "start": 77.77,
+        "start": 8.52,
+        "volume": 0.3
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 17.82,
+        "volume": 0.24
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 18.13,
+        "volume": 0.26
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 18.47,
+        "volume": 0.22
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 19.02,
+        "volume": 0.22
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 20.45,
+        "volume": 0.24
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 20.77,
         "volume": 0.28
       },
       {
-        "src": "audio/bounce.wav",
-        "start": 83.18,
+        "src": "audio/market-step.wav",
+        "start": 21.18,
+        "volume": 0.25
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 22.3,
+        "volume": 0.29
+      },
+      {
+        "src": "audio/edit-hit.wav",
+        "start": 22.3,
+        "volume": 0.34
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 24.03,
+        "volume": 0.42
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 25.16,
+        "volume": 0.35
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 25.55,
+        "volume": 0.28
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 26.04,
+        "volume": 0.26
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 29.5,
+        "volume": 0.28
+      },
+      {
+        "src": "audio/chime.wav",
+        "start": 35.46,
+        "volume": 0.23
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 39.95,
+        "volume": 0.34
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 43.45,
+        "volume": 0.35
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 43.77,
+        "volume": 0.3
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 44.18,
+        "volume": 0.76
+      },
+      {
+        "src": "audio/edit-hit.wav",
+        "start": 44.18,
+        "volume": 0.23
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 45.18,
+        "volume": 0.48
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 46.23,
+        "volume": 0.22
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 46.61,
+        "volume": 0.25
+      },
+      {
+        "src": "audio/market-step.wav",
+        "start": 47.01,
+        "volume": 0.27
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 49.02,
+        "volume": 0.35
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 55.83,
+        "volume": 0.72
+      },
+      {
+        "src": "audio/egg-sizzle.wav",
+        "start": 56.2,
+        "volume": 0.67
+      },
+      {
+        "src": "audio/chime.wav",
+        "start": 59.51,
+        "volume": 0.24
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 63.12,
+        "volume": 0.34
+      },
+      {
+        "src": "audio/chime.wav",
+        "start": 64.87,
         "volume": 0.17
       },
       {
-        "src": "audio/bounce.wav",
-        "start": 85.73,
-        "volume": 0.15
+        "src": "audio/ice-crunch.wav",
+        "start": 71.24,
+        "volume": 0.56
       }
     ]
   },
   "shots": [
     {
-      "id": "two-bags",
+      "id": "two-eggs-short",
       "start": 0,
       "end": 4,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [1.19, 3.34, 6.83],
-      "to": [0.93, 3.26, 6.5],
-      "lookAt": [-0.22, 1.43, -0.04],
-      "fov": 54,
-      "actor": null
+      "from": [
+        -3.78,
+        3.24,
+        0.57
+      ],
+      "to": [
+        -3.74,
+        3.09,
+        0.51
+      ],
+      "lookAt": [
+        -3.67,
+        1.2,
+        0.155
+      ],
+      "fov": 50
     },
     {
-      "id": "bazaar-crossing",
+      "id": "new-price",
       "start": 4,
-      "end": 10,
+      "end": 8,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-2.9, 5.5, 11.7],
-      "to": [2.72, 5.38, 11.55],
-      "lookAt": [-2.21, 1.57, -0.32],
-      "fov": 64,
-      "lookAtTo": [2.3, 1.62, -0.22],
-      "actor": null
+      "from": [
+        -5.85,
+        2.76,
+        2.35
+      ],
+      "to": [
+        -5.56,
+        2.56,
+        2.21
+      ],
+      "lookAt": [
+        -4.01,
+        1.54,
+        0.37
+      ],
+      "fov": 53
     },
     {
-      "id": "switch-the-bags",
-      "start": 10,
+      "id": "twelve-orders",
+      "start": 8,
+      "end": 12,
+      "zone": "street_mart",
+      "activeProps": [],
+      "from": [
+        0.26,
+        2.62,
+        4.12
+      ],
+      "to": [
+        0.04,
+        2.53,
+        3.91
+      ],
+      "lookAt": [
+        -0.89,
+        1.67,
+        0.03
+      ],
+      "fov": 46
+    },
+    {
+      "id": "last-tray",
+      "start": 12,
       "end": 16,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-0.43, 5.45, 3.99],
-      "to": [0.13, 5.16, 3.69],
-      "lookAt": [-0.31, 1.3, 0.05],
-      "fov": 44,
-      "actor": null
+      "from": [
+        -5.51,
+        2.9,
+        3.58
+      ],
+      "to": [
+        -5.3,
+        2.79,
+        3.36
+      ],
+      "lookAt": [
+        -4.28,
+        1.51,
+        0.02
+      ],
+      "fov": 47
     },
     {
-      "id": "wrong-handoff",
+      "id": "cross-the-aisle",
       "start": 16,
-      "end": 22,
+      "end": 20,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [2.67, 3.91, 8.92],
-      "to": [0.99, 4.19, 9.74],
-      "lookAt": [-0.19, 1.42, 0.81],
-      "fov": 58,
-      "lookAtTo": [0.09, 1.4, 1.22],
-      "actor": null
+      "from": [
+        0.03,
+        6.05,
+        12.35
+      ],
+      "to": [
+        0.33,
+        5.73,
+        11.76
+      ],
+      "lookAt": [
+        -0.48,
+        1.2,
+        0.03
+      ],
+      "fov": 59,
+      "lookAtTo": [
+        0.14,
+        1.2,
+        0.15
+      ]
     },
     {
-      "id": "wrong-at-post",
-      "start": 22,
+      "id": "sold-out",
+      "start": 20,
+      "end": 24,
+      "zone": "street_mart",
+      "activeProps": [],
+      "from": [
+        2.17,
+        2.82,
+        4.84
+      ],
+      "to": [
+        4.55,
+        2.61,
+        4.43
+      ],
+      "lookAt": [
+        1.59,
+        1.48,
+        0.82
+      ],
+      "fov": 51,
+      "lookAtTo": [
+        3.01,
+        1.52,
+        0.33
+      ]
+    },
+    {
+      "id": "last-customer",
+      "start": 24,
       "end": 28,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [8.84, 2.65, 6.2],
-      "to": [8.32, 2.62, 5.9],
-      "lookAt": [7.57, 1.24, 0.1],
-      "fov": 56,
-      "actor": null
+      "from": [
+        0.66,
+        2.98,
+        5.43
+      ],
+      "to": [
+        -3.52,
+        2.64,
+        4.59
+      ],
+      "lookAt": [
+        -1.56,
+        1.48,
+        0.74
+      ],
+      "fov": 51,
+      "lookAtTo": [
+        -3.94,
+        1.51,
+        0.33
+      ]
     },
     {
-      "id": "phone-call",
+      "id": "needs-eighteen",
       "start": 28,
-      "end": 34,
+      "end": 32,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-3.12, 2.82, 6.43],
-      "to": [-2.46, 2.69, 6.12],
-      "lookAt": [0.05, 1.47, 0.57],
-      "fov": 54,
-      "lookAtTo": [0.58, 1.35, 0.72],
-      "actor": null
+      "from": [
+        -3.98,
+        2.76,
+        4.18
+      ],
+      "to": [
+        -4.02,
+        2.65,
+        4.02
+      ],
+      "lookAt": [
+        -3.98,
+        1.63,
+        0.61
+      ],
+      "fov": 53
     },
     {
-      "id": "empty-post",
-      "start": 34,
-      "end": 40,
+      "id": "do-the-math",
+      "start": 32,
+      "end": 37,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [2.07, 2.63, 7.15],
-      "to": [7.35, 2.82, 6.51],
-      "lookAt": [2.59, 1.39, 1.43],
-      "fov": 54,
-      "lookAtTo": [6.68, 1.5, 0.04],
-      "actor": null
+      "from": [
+        -3.12,
+        2.85,
+        0.46
+      ],
+      "to": [
+        -3.12,
+        2.73,
+        0.48
+      ],
+      "lookAt": [
+        -3.07,
+        1.18,
+        0.355
+      ],
+      "fov": 45
     },
     {
-      "id": "stage-reveal",
-      "start": 40,
-      "end": 47,
+      "id": "pool-the-cash",
+      "start": 37,
+      "end": 42,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-8.96, 3.96, 8.13],
-      "to": [-8.47, 3.7, 7.56],
-      "lookAt": [-8.11, 1.84, -0.22],
-      "fov": 54,
-      "actor": null
+      "from": [
+        -3.81,
+        3.03,
+        4.44
+      ],
+      "to": [
+        -3.79,
+        2.91,
+        4.2
+      ],
+      "lookAt": [
+        -4.03,
+        1.44,
+        0.41
+      ],
+      "fov": 53
     },
     {
-      "id": "come-to-stage",
-      "start": 47,
+      "id": "save-the-egg",
+      "start": 42,
+      "end": 46,
+      "zone": "street_mart",
+      "activeProps": [],
+      "from": [
+        -4.81,
+        2.47,
+        0.32
+      ],
+      "to": [
+        -4.69,
+        2.37,
+        0.33
+      ],
+      "lookAt": [
+        -3.54,
+        1.22,
+        0.31
+      ],
+      "fov": 47
+    },
+    {
+      "id": "return-with-eggs",
+      "start": 46,
+      "end": 50,
+      "zone": "street_mart",
+      "activeProps": [],
+      "from": [
+        -2.25,
+        2.55,
+        4.88
+      ],
+      "to": [
+        0.22,
+        2.61,
+        4.55
+      ],
+      "lookAt": [
+        -1.48,
+        1.4,
+        0.68
+      ],
+      "fov": 47,
+      "lookAtTo": [
+        0.51,
+        1.45,
+        0.53
+      ]
+    },
+    {
+      "id": "tell-rini",
+      "start": 50,
       "end": 54,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-2.04, 3.18, 0.3],
-      "to": [-4.64, 3.09, 3.95],
-      "lookAt": [-5.78, 1.66, 0.03],
-      "fov": 59,
-      "lookAtTo": [-7.69, 1.85, 0.19],
-      "actor": null
+      "from": [
+        1.24,
+        2.65,
+        4.44
+      ],
+      "to": [
+        1.13,
+        2.56,
+        4.29
+      ],
+      "lookAt": [
+        0.35,
+        1.48,
+        0.46
+      ],
+      "fov": 47
     },
     {
-      "id": "look-for-rini",
+      "id": "cook-the-eggs",
       "start": 54,
-      "end": 62,
+      "end": 59,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-7.85, 2.99, -1.17],
-      "to": [-6.51, 3.02, -0.63],
-      "lookAt": [-8.16, 1.15, 3.52],
-      "fov": 62,
-      "lookAtTo": [-6.82, 1.27, 2.71],
-      "actor": null
+      "from": [
+        0.08,
+        2.96,
+        1.92
+      ],
+      "to": [
+        -0.23,
+        2.83,
+        1.73
+      ],
+      "lookAt": [
+        -0.32,
+        1.39,
+        0.03
+      ],
+      "fov": 37
     },
     {
-      "id": "return-the-bags",
-      "start": 62,
-      "end": 70,
+      "id": "order-complete",
+      "start": 59,
+      "end": 64,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-3.28, 3.16, 6.54],
-      "to": [-3.81, 2.97, 6.13],
-      "lookAt": [-5.68, 1.58, 0.61],
-      "fov": 55,
-      "lookAtTo": [-5.42, 1.53, 0.79],
-      "actor": null
+      "from": [
+        0.95,
+        3.04,
+        5.03
+      ],
+      "to": [
+        0.85,
+        2.93,
+        4.78
+      ],
+      "lookAt": [
+        0.33,
+        1.57,
+        0.57
+      ],
+      "fov": 49
     },
     {
-      "id": "deliver-and-draw",
-      "start": 70,
-      "end": 76,
+      "id": "word-spreads",
+      "start": 64,
+      "end": 68,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-4.86, 3.46, 8.21],
-      "to": [-5.36, 3.61, 8.36],
-      "lookAt": [-6.81, 1.49, 1.19],
-      "fov": 57,
-      "actor": null
+      "from": [
+        -0.15,
+        2.75,
+        4.9
+      ],
+      "to": [
+        -0.2,
+        2.66,
+        4.72
+      ],
+      "lookAt": [
+        0.13,
+        1.59,
+        1.01
+      ],
+      "fov": 50
     },
     {
-      "id": "first-prize",
-      "start": 76,
-      "end": 82,
+      "id": "ice-pop-punchline",
+      "start": 68,
+      "end": 72,
       "zone": "street_mart",
       "activeProps": [],
-      "from": [-10.31, 2.98, 6.09],
-      "to": [-9.67, 2.81, 5.69],
-      "lookAt": [-8.33, 1.85, -0.11],
-      "fov": 52,
-      "actor": null
-    },
-    {
-      "id": "label-the-prizes",
-      "start": 82,
-      "end": 88,
-      "zone": "street_mart",
-      "activeProps": [],
-      "from": [-7.84, 3.2, 7.02],
-      "to": [-7.35, 3.57, 8.52],
-      "lookAt": [-8.13, 1.81, -0.03],
-      "fov": 55,
-      "actor": null
+      "from": [
+        0.78,
+        2.6,
+        4.9
+      ],
+      "to": [
+        0.71,
+        2.52,
+        4.37
+      ],
+      "lookAt": [
+        0.45,
+        1.63,
+        1.08
+      ],
+      "fov": 47
     }
   ],
-  "expressions": [
-    {
-      "at": 0,
-      "face": "neutral"
-    },
-    {
-      "at": 4,
-      "face": "happy"
-    },
-    {
-      "at": 28,
-      "face": "surprised"
-    },
-    {
-      "at": 30,
-      "face": "worried"
-    },
-    {
-      "at": 53,
-      "face": "neutral"
-    },
-    {
-      "at": 60.35,
-      "face": "happy"
-    },
-    {
-      "at": 77.9,
-      "face": "surprised"
-    },
-    {
-      "at": 82,
-      "face": "happy"
-    },
-    {
-      "at": 84.6,
-      "face": "surprised"
-    }
-  ],
+  "expressions": [],
   "subtitles": [
     {
-      "start": 0.23,
-      "end": 2.06,
+      "start": 1.06,
+      "end": 3.59,
       "speaker": "Pak Dedi",
-      "text": "Yang ini kupon undian, Dim."
+      "text": "Uang segini dapat sepuluh, Dim."
     },
     {
-      "start": 2.13,
-      "end": 3.98,
-      "speaker": "Pak Dedi",
-      "text": "Jangan sampai ketuker."
+      "start": 4.22,
+      "end": 6.47,
+      "speaker": "Dimas",
+      "text": "Lho, kemarin masih dua ribu lima ratus!"
     },
     {
-      "start": 5.8,
-      "end": 7.17,
+      "start": 6.76,
+      "end": 7.91,
+      "speaker": "Pak Dedi",
+      "text": "Pagi ini naik."
+    },
+    {
+      "start": 9.43,
+      "end": 11.77,
+      "speaker": "Fikri",
+      "text": "Nasinya siap. Telurnya mana?"
+    },
+    {
+      "start": 12.28,
+      "end": 14.56,
+      "speaker": "Pak Dedi",
+      "text": "Kalau satu baki, tujuh puluh lima ribu."
+    },
+    {
+      "start": 14.75,
+      "end": 15.88,
+      "speaker": "Dimas",
+      "text": "Uangku tiga puluh."
+    },
+    {
+      "start": 16.27,
+      "end": 18.46,
+      "speaker": "Dimas",
+      "text": "Aku cek kios seberang dulu."
+    },
+    {
+      "start": 21.84,
+      "end": 23.53,
+      "speaker": "Penjual",
+      "text": "Habis barusan, Dek."
+    },
+    {
+      "start": 26.21,
+      "end": 27.95,
+      "speaker": "Dimas",
+      "text": "Bu, bakinya mau diambil semua?"
+    },
+    {
+      "start": 28.7,
+      "end": 30.43,
+      "speaker": "Bu Tati",
+      "text": "Delapan belas aja. Buat bolu."
+    },
+    {
+      "start": 30.65,
+      "end": 31.88,
+      "speaker": "Dimas",
+      "text": "Delapan belas?"
+    },
+    {
+      "start": 34.06,
+      "end": 36.75,
+      "speaker": "Dimas",
+      "text": "Punya Ibu sama punyaku pas satu baki."
+    },
+    {
+      "start": 37.31,
+      "end": 40.23,
+      "speaker": "Dimas",
+      "text": "Aku tiga puluh, Ibu empat puluh lima. Mau patungan?"
+    },
+    {
+      "start": 40.36,
+      "end": 41.63,
+      "speaker": "Bu Tati",
+      "text": "Boleh!"
+    },
+    {
+      "start": 44.69,
+      "end": 45.95,
+      "speaker": "Dimas",
+      "text": "Yang satu ini jangan ikut kabur."
+    },
+    {
+      "start": 48.43,
+      "end": 49.86,
       "speaker": "Bu Rini",
-      "text": "Enam ya, Dim."
+      "text": "Dim, pesanannya udah siap?"
     },
     {
-      "start": 7.19,
-      "end": 9.58,
+      "start": 50.16,
+      "end": 52.53,
+      "speaker": "Dimas",
+      "text": "Maaf, Bu. Telurnya baru dapat. Masih sempat."
+    },
+    {
+      "start": 52.71,
+      "end": 53.95,
       "speaker": "Bu Rini",
-      "text": "Buat anak-anak habis tampil."
+      "text": "Ibu tunggu di sini."
     },
     {
-      "start": 17.17,
-      "end": 20.01,
-      "speaker": "Pengeras suara",
-      "text": "Pengundian hadiah mulai sebentar lagi!"
-    },
-    {
-      "start": 22.43,
-      "end": 24.13,
-      "speaker": "Anak",
-      "text": "Bu, esnya rasa apa?"
-    },
-    {
-      "start": 25.33,
-      "end": 27.79,
+      "start": 60.11,
+      "end": 62.11,
       "speaker": "Bu Rini",
-      "text": "Sebentar. Ini malah kupon."
+      "text": "Dua belas. Pas, Dim."
     },
     {
-      "start": 28.64,
-      "end": 30.37,
-      "speaker": "Bu Rini · telepon",
-      "text": "Dim, Ibu bawa kupon!"
+      "start": 62.28,
+      "end": 63.82,
+      "speaker": "Fikri",
+      "text": "Nih, jatah istirahat."
     },
     {
-      "start": 30.69,
-      "end": 33.4,
+      "start": 64.61,
+      "end": 67.57,
+      "speaker": "Bu Tati",
+      "text": "Tadi patungan telur sama Dimas. Coba tanya dia!"
+    },
+    {
+      "start": 68.9,
+      "end": 70.45,
+      "speaker": "Warga",
+      "text": "Dim, minyak bisa patungan juga?"
+    },
+    {
+      "start": 70.58,
+      "end": 71.94,
       "speaker": "Dimas",
-      "text": "Saya salah kasih, Bu. Saya ke pos."
+      "text": "Bentar, Bu. Esku belum kegigit."
+    }
+  ],
+  "editBeats": [
+    {
+      "at": 2.58,
+      "style": "hit",
+      "label": "12 → 10"
     },
     {
-      "start": 42.41,
-      "end": 43.71,
-      "speaker": "Pak Dedi",
-      "text": "Kupon pertama…"
+      "at": 22.3,
+      "style": "hit",
+      "label": "HABIS!"
     },
     {
-      "start": 44.1,
-      "end": 45.73,
-      "speaker": "Pak Dedi",
-      "text": "Stroberi?"
+      "at": 24.03,
+      "style": "whip"
     },
     {
-      "start": 50.58,
-      "end": 52.27,
-      "speaker": "Dimas",
-      "text": "Pak, saya yang salah kasih tas."
+      "at": 35.46,
+      "style": "punch",
+      "label": "PAS 1 BAKI!"
     },
     {
-      "start": 52.32,
-      "end": 53.99,
-      "speaker": "Dimas",
-      "text": "Boleh panggil Bu Rini?"
+      "at": 44.18,
+      "style": "hit"
     },
     {
-      "start": 55,
-      "end": 56.33,
-      "speaker": "Dimas",
-      "text": "Yang bawa tas krem—"
-    },
-    {
-      "start": 57.76,
-      "end": 60.02,
-      "speaker": "Dimas",
-      "text": "Yang penjepitnya biru. Bu Rini!"
-    },
-    {
-      "start": 60.43,
-      "end": 61.83,
-      "speaker": "Bu Rini",
-      "text": "Di sini, Dim!"
-    },
-    {
-      "start": 64.18,
-      "end": 66.91,
-      "speaker": "Dimas",
-      "text": "Kuning, enam es. Biru, kupon."
-    },
-    {
-      "start": 67.16,
-      "end": 69.4,
-      "speaker": "Bu Rini",
-      "text": "Nah, sekarang baru benar."
-    },
-    {
-      "start": 71.92,
-      "end": 74.88,
-      "speaker": "Pak Dedi",
-      "text": "Oke, sekarang yang diambil nomornya."
-    },
-    {
-      "start": 77.84,
-      "end": 80.53,
-      "speaker": "Pak Dedi",
-      "text": "Hadiahnya… tas kain!"
-    },
-    {
-      "start": 84.06,
-      "end": 87.41,
-      "speaker": "Pak Dedi",
-      "text": "Yang dua ini sekalian ya, Dim."
+      "at": 71.24,
+      "style": "punch"
     }
   ]
 }

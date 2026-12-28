@@ -23,7 +23,7 @@ export function useShotTime(shot: Shot) {
   };
 }
 
-export const CameraRig = ({shot}: {shot: Shot}) => {
+export const CameraRig = ({shot, zoom = 1, filmOffset = 0}: {shot: Shot; zoom?: number; filmOffset?: number}) => {
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
   const {seconds, progress} = useShotTime(shot);
@@ -34,11 +34,13 @@ export const CameraRig = ({shot}: {shot: Shot}) => {
     camera.lookAt(...lerpPosition(shot.lookAt, shot.lookAtTo ?? shot.lookAt, progress));
     if (camera instanceof PerspectiveCamera) {
       camera.fov = shot.fov ?? 40;
+      camera.zoom = zoom;
+      camera.filmOffset = filmOffset;
       camera.updateProjectionMatrix();
     }
     camera.updateMatrixWorld();
     invalidate();
-  }, [camera, invalidate, shot, seconds, progress]);
+  }, [camera, invalidate, shot, seconds, progress, zoom, filmOffset]);
 
   return null;
 };

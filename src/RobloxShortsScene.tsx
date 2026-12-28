@@ -1,11 +1,13 @@
 import {ThreeCanvas} from '@remotion/three';
-import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {CameraRig} from './components/CameraRig';
 import {NightEnvironment} from './components/NightEnvironment';
 import {RobloxR6Character} from './components/RobloxR6Character';
 import {BatteryStory} from './components/BatteryStory';
 import {BazaarStory} from './components/BazaarStory';
 import {BagMixupStory} from './components/BagMixupStory';
+import {EggMarketStory} from './components/EggMarketStory';
+import {editAt, ImpactEditing} from './components/ImpactEditing';
 import {VideoFonts} from './components/VideoFonts';
 import {activeInterval, atFrame, expressionAt, type Episode} from './episode';
 
@@ -35,20 +37,39 @@ export const RobloxShortsScene = (episode: Episode) => {
   const face = expressionAt(episode, frame, fps);
   const staged = episode.story === 'battery-delivery';
   const mixup = episode.story === 'bag-mixup';
-  const atBazaar = mixup || episode.story === 'bazaar-orders';
+  const eggMarket = episode.story === 'egg-market';
+  const atBazaar = eggMarket || mixup || episode.story === 'bazaar-orders';
+  const orderSent = eggMarket && shot.id === 'two-eggs-short' && frame >= atFrame(shot.start + 0.3, fps);
+  const orderReminder = eggMarket && shot.id === 'twelve-orders';
+  const edit = editAt(episode.editBeats ?? [], frame, fps);
+  const orderAge = (frame - atFrame(shot.start + (orderSent ? 0.3 : 0), fps)) / fps;
+  const orderScale = interpolate(orderAge, [0, 0.11, 0.21], [0.91, 1.025, 1],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
   return (
     <VideoFonts>
     <AbsoluteFill style={{backgroundColor: atBazaar ? '#abdfff' : '#132038', color: '#fff6db', fontFamily: 'Nunito, sans-serif'}}>
       <ThreeCanvas width={width} height={height} dpr={1} camera={camera} shadows>
-        <CameraRig shot={shot} />
-        {mixup ? <BagMixupStory shot={shot} dimasFace={face} subtitle={subtitle} />
+        <CameraRig shot={shot} zoom={edit.zoom} filmOffset={edit.filmOffset} />
+        {eggMarket ? <EggMarketStory shot={shot} />
+          : mixup ? <BagMixupStory shot={shot} dimasFace={face} subtitle={subtitle} />
           : atBazaar ? <BazaarStory shot={shot} dimasFace={face} subtitle={subtitle} /> : <>
           <NightEnvironment shot={shot} staged={staged} />
           {staged && <BatteryStory shot={shot} />}
           {shot.actor !== null && <RobloxR6Character shot={shot} face={face} />}
         </>}
       </ThreeCanvas>
+      <ImpactEditing edit={edit} />
+      {(orderSent || orderReminder) && (
+        <div style={{
+          position: 'absolute', top: 171, left: 116, color: '#233849', background: '#fff6dc',
+          borderRadius: 24, padding: '17px 31px', fontWeight: 900, fontSize: 42,
+          boxShadow: '0 5px 0 #94b1a2', transform: `scale(${orderScale})`, transformOrigin: 'top left',
+        }}>
+          <div style={{fontSize: 27, color: '#416e56'}}>{orderSent ? 'Dimas' : 'Bu Rini'} · Grup Bazar RT</div>
+          {orderSent ? '12 nasi telur siap jam 9, Bu!' : 'Ibu ambil jam 9 ya, Dim'}
+        </div>
+      )}
       {shot.timestamp && (
         <div style={{
           position: 'absolute', top: 120, left: 86,

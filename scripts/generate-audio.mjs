@@ -58,3 +58,46 @@ writeWave('whistle', 0.48, (time) => (
   0.49 * envelope(time, 0.48, 0.045) * Math.exp(-1.8 * time) *
   (Math.sin(tau * (695 * time + 180 * time * time)) + 0.32 * Math.sin(tau * 910 * time))
 ));
+
+const textureNoise = (sample) => {
+  const wave = Math.sin(sample * 12.9898) * 43758.5453;
+  return (wave - Math.floor(wave)) * 2 - 1;
+};
+
+writeWave('egg-tap', 0.12, (time) => {
+  const hit = 0.38 * Math.sin(tau * 760 * time) + 0.22 * Math.sin(tau * 1320 * time);
+  return (hit + 0.22 * textureNoise(Math.round(time * sampleRate))) *
+    Math.exp(-57 * time) * envelope(time, 0.12, 0.001);
+});
+
+writeWave('market-step', 0.16, (time) => {
+  const noise = textureNoise(Math.floor(time * 6500));
+  return (0.28 * Math.sin(tau * 102 * time) + 0.3 * noise) *
+    Math.exp(-27 * time) * envelope(time, 0.16, 0.008);
+});
+
+writeWave('egg-sizzle', 2.15, (time) => {
+  const sample = Math.round(time * sampleRate);
+  const crackle = Math.pow(Math.abs(textureNoise(Math.floor(time * 56))), 6);
+  return textureNoise(sample) * (0.092 + 0.36 * crackle) *
+    Math.exp(-0.59 * time) * envelope(time, 2.15, 0.035);
+});
+
+writeWave('ice-crunch', 0.22, (time) => {
+  const crunch = time < 0.052 ? 1 : 0.45 * Math.exp(-24 * (time - 0.052));
+  return textureNoise(Math.floor(time * 11500)) * crunch *
+    Math.exp(-8 * time) * envelope(time, 0.22, 0.003);
+});
+
+writeWave('edit-hit', 0.29, (time) => {
+  const body = 0.65 * Math.sin(tau * (114 * time - 98 * time * time));
+  const attack = 0.26 * textureNoise(Math.floor(time * 6800)) * Math.exp(-47 * time);
+  return (body * Math.exp(-15 * time) + attack) * envelope(time, 0.29, 0.003);
+});
+
+writeWave('edit-swish', 0.23, (time) => {
+  const sample = Math.round(time * sampleRate);
+  const coarse = textureNoise(Math.floor(sample / 4));
+  const gains = Math.sin(Math.PI * time / 0.23) ** 2;
+  return gains * (0.43 * coarse + 0.21 * textureNoise(sample)) * envelope(time, 0.23, 0.005);
+});

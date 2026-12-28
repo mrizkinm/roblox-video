@@ -26,6 +26,8 @@ export type PersonPose = {
   look?: number;
   nod?: number;
   tilt?: number;
+  lean?: number;
+  mouthOpen?: number;
   speaking?: boolean;
   seated?: boolean;
   right?: Hand;
@@ -220,6 +222,7 @@ export const BazaarPerson = ({look, pose, faces, time, seed = 0, background = fa
   const blinkAge = (time + seed * 0.83) % (3.74 + seed * 0.11);
   const eyes = blinkAge < 0.15 ? 0.08 + 0.92 * Math.abs(blinkAge - 0.075) / 0.075 : 1;
   const talk = pose.speaking ? 0.32 + Math.abs(Math.sin(time * 19 + seed)) * 0.44 : 0;
+  const mouthOpen = pose.mouthOpen ?? talk;
   const face = faces[pose.face ?? 'neutral'];
   const inShorts = look.style === 'dimas' || look.style === 'fikri';
   const plantedFoot = (side: number) => {
@@ -234,7 +237,7 @@ export const BazaarPerson = ({look, pose, faces, time, seed = 0, background = fa
   return (
     <group position={pose.at} rotation={[0, pose.yaw, 0]} scale={pose.scale ?? 1}>
       <group position={[holding ? 0 : step * 0.018, (holding ? 0 : Math.abs(step) * 0.037) + sway - seated, 0]}
-        rotation={[0, 0, holding ? 0 : sway * 0.85 + step * 0.029]}>
+        rotation={[holding ? 0 : (pose.lean ?? 0), 0, holding ? 0 : sway * 0.85 + step * 0.029]}>
         <Outfit look={look} />
         <group position={[0, 2.25, 0.027]}
           rotation={[(pose.nod ?? 0) + talk * 0.04, (pose.look ?? 0) + Math.sin(time * 2.7 + seed) * 0.027, (pose.tilt ?? 0) - sway * 2]}>
@@ -246,9 +249,10 @@ export const BazaarPerson = ({look, pose, faces, time, seed = 0, background = fa
             <planeGeometry args={[0.73, 0.445]} />
             <meshBasicMaterial map={face.eyes} transparent depthWrite={false} toneMapped={false} />
           </mesh>
-          <mesh position={[0, -0.226 + talk * 0.033, 0.369]} scale={[1 - talk * 0.13, talk ? 0.57 + talk : 1, 1]}>
+          <mesh position={[0, -0.226 + mouthOpen * 0.033, 0.369]}
+            scale={[1 - mouthOpen * 0.13, mouthOpen ? 0.57 + mouthOpen : 1, 1]}>
             <planeGeometry args={[0.73, 0.285]} />
-            <meshBasicMaterial map={talk ? faces.surprised.mouth : face.mouth} transparent depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial map={mouthOpen ? faces.surprised.mouth : face.mouth} transparent depthWrite={false} toneMapped={false} />
           </mesh>
           <Hair look={look} />
         </group>

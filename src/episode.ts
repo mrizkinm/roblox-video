@@ -37,12 +37,21 @@ export type AudioCue = {
   loop?: boolean;
 };
 
+const editStyles = ['punch', 'hit', 'whip'] as const;
+
+export type EditBeat = {
+  at: number;
+  style: (typeof editStyles)[number];
+  label?: string;
+};
+
 export type Episode = {
   episodeId: string;
-  story?: 'battery-delivery' | 'bazaar-orders' | 'bag-mixup';
+  story?: 'battery-delivery' | 'bazaar-orders' | 'bag-mixup' | 'egg-market';
   fps: number;
   durationInSeconds: number;
   audio?: {vo?: AudioCue[]; bgm?: AudioCue[]; sfx?: AudioCue[]};
+  editBeats?: EditBeat[];
   shots: Shot[];
   expressions: {at: number; face: Face}[];
   subtitles: {start: number; end: number; text: string; accent?: string; speaker?: string}[];
@@ -95,6 +104,10 @@ export function episodeDuration(episode: Episode) {
 
   if (nextFrame !== duration || expressions.some(({face}) => !faceIds.includes(face))) {
     throw new Error('Shot harus menutup durasi episode dan setiap ekspresi harus memakai nama yang valid.');
+  }
+  if (episode.editBeats?.some(({at, style}) =>
+    !Number.isFinite(at) || at < 0 || atFrame(at, fps) >= duration || !editStyles.includes(style))) {
+    throw new Error('Aksen edit harus memakai style yang valid dan dimulai di dalam durasi episode.');
   }
   return duration;
 }

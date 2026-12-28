@@ -15,7 +15,7 @@ Panduan ini berlaku untuk seluruh proyek. Ikuti arahan terbaru pengguna jika kep
 - Tunjukkan tujuan tokoh, penyebab masalah, akibatnya, usaha memperbaiki, dan penyelesaian. Konflik perlu memengaruhi kepentingan tokoh.
 - Bangun humor dari tindakan, salah paham yang masuk akal, dan reaksi. Hubungkan lelucon penutup dengan petunjuk atau kejadian sebelumnya.
 - Beri waktu untuk membaca petunjuk dan melihat reaksi. Pangkas jeda kosong dan perjalanan yang tidak menambah informasi.
-- Sesuaikan durasi dengan cerita. Episode aktif berdurasi 88 detik dengan 14 shot, bukan batas durasi seluruh serial.
+- Sesuaikan durasi dengan cerita. Episode aktif berdurasi 72 detik dengan 17 shot.
 - Saat diminta mengembangkan cerita, kerjakan storyboard. Saat diminta membuat preview, implementasikan storyboard yang disepakati di Remotion.
 - Sinkronkan storyboard, konfigurasi episode, dan README ketika implementasi mengubah cerita atau durasi.
 

@@ -146,7 +146,9 @@ const Tree = ({position, scale}: {position: Vec3; scale: number}) => (
   </group>
 );
 
-export const BazaarSet = ({lid = 0, trayX = -0.63, festival = false}: {lid?: number; trayX?: number; festival?: boolean}) => (
+export const BazaarSet = ({lid = 0, trayX = -0.63, festival = false, stockIce = true}: {
+  lid?: number; trayX?: number; festival?: boolean; stockIce?: boolean;
+}) => (
   <>
     <color attach="background" args={['#a8dfff']} />
     <fog attach="fog" args={['#c6e8f2', 13, 34]} />
@@ -188,6 +190,7 @@ export const BazaarSet = ({lid = 0, trayX = -0.63, festival = false}: {lid?: num
       <Box size={[0.16, 0.243, 0.022]} position={[0, 0.067, 0]} color={i ? '#f5b752' : '#f291a4'} radius={0.038} />
       <Box size={[0.042, 0.096, 0.02]} position={[0, -0.09, 0]} color="#ffdfab" radius={0.012} />
     </group>)}
+    {stockIce && <>
     <Box size={[0.84, 0.49, 0.57]} position={[-1.52, 1.402, -0.042]} color="#f4dfbd" radius={0.07} castShadow />
     <Box size={[0.83, 0.078, 0.054]} position={[-1.52, 1.237, 0.246]} color="#c4ad8b" radius={0.013} />
     <Box size={[0.21, 0.09, 0.049]} position={[-1.52, 1.524, 0.251]} color="#ac957c" />
@@ -199,5 +202,6 @@ export const BazaarSet = ({lid = 0, trayX = -0.63, festival = false}: {lid?: num
       <Box size={[0.89, 0.059, 0.037]} position={[0, 0.014, 0.211]} color="#7387a7" radius={0.009} />
     </group>
     <Box size={[0.51, 0.03, 0.39]} position={[0.484, 1.177, 0.22]} color="#e8bb86" radius={0.014} />
+    </>}
   </>
 );
