@@ -1,5 +1,6 @@
 import {Quaternion, Vector3, type CanvasTexture} from 'three';
-import {type Face, type Vec3} from '../episode';
+import {faceIds, type Face, type Vec3} from '../episode';
+import {isCartoonFace, paintCartoonFace} from '../utils/cartoonFace';
 import {canvasTexture} from '../utils/robloxTextures';
 import {Box} from './Shapes';
 
@@ -37,8 +38,8 @@ export type PersonPose = {
 type FaceArt = {eyes: CanvasTexture; mouth: CanvasTexture};
 
 export function createBazaarFaces(): Record<Face, FaceArt> {
-  const faces = ['neutral', 'happy', 'surprised', 'worried'] as const;
-  return Object.fromEntries(faces.map((face) => [face, {eyes: canvasTexture(384, 234, (ctx) => {
+  return Object.fromEntries(faceIds.map((face) => [face, {eyes: canvasTexture(384, 234, (ctx) => {
+    if (isCartoonFace(face)) return paintCartoonFace(ctx, face);
     const ink = '#302530';
     ctx.lineCap = 'round';
     for (const side of [-1, 1]) {
@@ -67,6 +68,7 @@ export function createBazaarFaces(): Record<Face, FaceArt> {
     }
   }), mouth: canvasTexture(384, 150, (ctx) => {
     ctx.translate(0, -234);
+    if (isCartoonFace(face)) return paintCartoonFace(ctx, face);
     const ink = '#302530';
     ctx.lineCap = 'round';
     ctx.fillStyle = ink;
@@ -75,17 +77,6 @@ export function createBazaarFaces(): Record<Face, FaceArt> {
     ctx.beginPath();
     if (face === 'surprised') {
       ctx.ellipse(192, 266, 28, 37, 0, 0, Math.PI * 2);
-      ctx.fill();
-    } else if (face === 'happy') {
-      ctx.moveTo(132, 243);
-      ctx.quadraticCurveTo(192, 263, 251, 241);
-      ctx.bezierCurveTo(238, 318, 154, 320, 132, 243);
-      ctx.fill();
-      ctx.fillStyle = '#fff3d7';
-      ctx.beginPath();
-      ctx.moveTo(150, 249);
-      ctx.quadraticCurveTo(192, 264, 234, 249);
-      ctx.quadraticCurveTo(195, 284, 150, 249);
       ctx.fill();
     } else {
       ctx.moveTo(152, face === 'worried' ? 264 : 254);

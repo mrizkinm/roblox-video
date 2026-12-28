@@ -1,10 +1,20 @@
 export const zones = ['bedroom', 'street_mart', 'bridge_village', 'recycling_plant', 'guard_post'] as const;
 export const propIds = ['bed', 'fridge', 'shoes', 'toyTrain', 'digitalClock'] as const;
-export const faceIds = ['neutral', 'surprised', 'worried', 'happy'] as const;
+export const cartoonFaces = ['happy', 'smug', 'panic', 'angry', 'sad', 'calm'] as const;
+export const faceIds = ['neutral', 'surprised', 'worried', ...cartoonFaces] as const;
 
 export type Zone = (typeof zones)[number];
 export type PropId = (typeof propIds)[number];
 export type Face = (typeof faceIds)[number];
+export type CartoonFace = (typeof cartoonFaces)[number];
+export type NarrationBeat = {
+  start: number;
+  end: number;
+  text: string;
+  phase: 'hook' | 'escalation' | 'reveal' | 'resolution' | 'twist';
+  delivery: 'antusias' | 'ironis' | 'tegang' | 'lembut';
+  face: CartoonFace;
+};
 export type Vec3 = [number, number, number];
 
 export type Shot = {
@@ -47,11 +57,12 @@ export type EditBeat = {
 
 export type Episode = {
   episodeId: string;
-  story?: 'battery-delivery' | 'bazaar-orders' | 'bag-mixup' | 'egg-market';
+  story?: 'battery-delivery' | 'bazaar-orders' | 'bag-mixup' | 'egg-market' | 'wrong-door';
   fps: number;
   durationInSeconds: number;
   audio?: {vo?: AudioCue[]; bgm?: AudioCue[]; sfx?: AudioCue[]};
   editBeats?: EditBeat[];
+  narration?: NarrationBeat[];
   shots: Shot[];
   expressions: {at: number; face: Face}[];
   subtitles: {start: number; end: number; text: string; accent?: string; speaker?: string}[];
@@ -70,6 +81,12 @@ export const expressionAt = (episode: Episode, frame: number, fps: number): Face
     if (cue.at >= latest && atFrame(cue.at, fps) <= frame) {
       latest = cue.at;
       face = cue.face;
+    }
+  }
+  for (const beat of episode.narration ?? []) {
+    if (beat.start >= latest && atFrame(beat.start, fps) <= frame) {
+      latest = beat.start;
+      face = beat.face;
     }
   }
   return face;
@@ -108,6 +125,16 @@ export function episodeDuration(episode: Episode) {
   if (episode.editBeats?.some(({at, style}) =>
     !Number.isFinite(at) || at < 0 || atFrame(at, fps) >= duration || !editStyles.includes(style))) {
     throw new Error('Aksen edit harus memakai style yang valid dan dimulai di dalam durasi episode.');
+  }
+  let narrationEnd = 0;
+  for (const beat of episode.narration ?? []) {
+    const start = atFrame(beat.start, fps);
+    const end = atFrame(beat.end, fps);
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < narrationEnd ||
+      end <= start || end > duration || !beat.text.trim() || !cartoonFaces.includes(beat.face)) {
+      throw new Error('Cue narasi harus berurutan, tidak tumpang tindih, dan berada di dalam durasi episode.');
+    }
+    narrationEnd = end;
   }
   return duration;
 }

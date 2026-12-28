@@ -28,7 +28,10 @@ export const RobloxR6Character = ({shot, face, actor = shot.actor ?? defaultActo
   const cycle = strideLength > 0 ? progress * strideLength * 6.5 : seconds * 8.8;
   const step = walking ? Math.sin(cycle) * 0.53 : 0;
   const recoil = reacting ? Math.sin(Math.min(seconds * 2.8, Math.PI)) : 0;
-  const bob = walking ? (Math.cos(step) - 1) * 0.78 + Math.abs(step) * 0.11 : recoil * 0.115;
+  const freeGesture = actor.action === undefined || actor.action === 'idle' || reacting;
+  const cheer = freeGesture && face === 'happy' ? Math.sin(Math.PI * Math.min(1, seconds / 0.5)) : 0;
+  const nerves = freeGesture && face === 'panic' ? Math.sin(seconds * 23) : 0;
+  const bob = walking ? (Math.cos(step) - 1) * 0.78 + Math.abs(step) * 0.11 : recoil * 0.115 + cheer * 0.24;
   const age = frame / fps;
 
   const textures = useMemo(createFaceTextures, []);
@@ -43,7 +46,7 @@ export const RobloxR6Character = ({shot, face, actor = shot.actor ?? defaultActo
   }, [head, textures]);
 
   return (
-    <group position={[position[0], position[1] + bob, position[2]]} rotation={[0, actor.yaw ?? 0, 0]}>
+    <group position={[position[0] + nerves * 0.028, position[1] + bob, position[2]]} rotation={[0, actor.yaw ?? 0, 0]}>
       <Box size={[1.18, 1.1, 0.64]} position={[0, 1.53, 0]} color={uniform} radius={0.065} castShadow />
       <Box size={[0.27, 0.23, 0.026]} position={[-0.29, 1.67, 0.322]} color="#ffad71" />
       <Box size={[0.47, 0.12, 0.028]} position={[0, 2.01, 0.323]} color="#ffd7a5" />
@@ -65,7 +68,7 @@ export const RobloxR6Character = ({shot, face, actor = shot.actor ?? defaultActo
         <group key={side}>
           <group
             position={[side * 0.835, 2, 0]}
-            rotation={[actor.action === 'reach' ? (side === 1 ? -1.22 : -0.66) : side * step - recoil * 0.9, 0, side * (wave && side === 1 ? 2.25 + Math.sin(seconds * 13) * 0.26 : 0.09 + recoil * 0.42)]}
+            rotation={[actor.action === 'reach' ? (side === 1 ? -1.22 : -0.66) : side * step - recoil * 0.9 - 0.24 * Math.abs(nerves), 0, side * (wave && side === 1 ? 2.25 + Math.sin(seconds * 13) * 0.26 : 0.09 + recoil * 0.42 + cheer * 1.68)]}
           >
             <Box size={[0.45, 1.04, 0.56]} position={[0, -0.46, 0]} color={skin} radius={0.052} castShadow />
             <Box size={[0.458, 0.29, 0.568]} position={[0, -0.075, 0]} color={uniform} radius={0.048} />

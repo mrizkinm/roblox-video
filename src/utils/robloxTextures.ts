@@ -1,5 +1,6 @@
 import {CanvasTexture, SRGBColorSpace} from 'three';
-import {type Face} from '../episode';
+import {faceIds, type Face} from '../episode';
+import {isCartoonFace, paintCartoonFace} from './cartoonFace';
 
 export function canvasTexture(
   width: number, height: number, paint: (context: CanvasRenderingContext2D) => void,
@@ -16,6 +17,11 @@ export function canvasTexture(
 }
 
 function paintFace(ctx: CanvasRenderingContext2D, face: Face) {
+  if (isCartoonFace(face)) {
+    ctx.scale(512 / 384, 256 / 384);
+    paintCartoonFace(ctx, face);
+    return;
+  }
   ctx.fillStyle = '#281d29';
   ctx.strokeStyle = '#281d29';
   ctx.lineWidth = 9;
@@ -39,29 +45,11 @@ function paintFace(ctx: CanvasRenderingContext2D, face: Face) {
       ctx.stroke();
     }
 
-    if (face === 'happy') {
-      ctx.fillStyle = '#ed8c77';
-      ctx.beginPath();
-      ctx.ellipse(x + side * 26, 151, 22, 9, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#281d29';
-    }
   }
 
   ctx.beginPath();
   if (face === 'surprised') {
     ctx.ellipse(256, 191, 29, 33, 0, 0, Math.PI * 2);
-    ctx.fill();
-  } else if (face === 'happy') {
-    ctx.moveTo(192, 173);
-    ctx.quadraticCurveTo(256, 196, 320, 173);
-    ctx.bezierCurveTo(306, 246, 206, 246, 192, 173);
-    ctx.fill();
-    ctx.fillStyle = '#fff5dd';
-    ctx.beginPath();
-    ctx.moveTo(207, 181);
-    ctx.quadraticCurveTo(256, 197, 305, 181);
-    ctx.quadraticCurveTo(256, 220, 207, 181);
     ctx.fill();
   } else {
     ctx.moveTo(206, face === 'worried' ? 199 : 180);
@@ -71,10 +59,5 @@ function paintFace(ctx: CanvasRenderingContext2D, face: Face) {
 }
 
 export function createFaceTextures(): Record<Face, CanvasTexture> {
-  return {
-    neutral: canvasTexture(512, 256, (ctx) => paintFace(ctx, 'neutral')),
-    surprised: canvasTexture(512, 256, (ctx) => paintFace(ctx, 'surprised')),
-    worried: canvasTexture(512, 256, (ctx) => paintFace(ctx, 'worried')),
-    happy: canvasTexture(512, 256, (ctx) => paintFace(ctx, 'happy')),
-  };
+  return Object.fromEntries(faceIds.map(face => [face, canvasTexture(512, 256, ctx => paintFace(ctx, face))])) as Record<Face, CanvasTexture>;
 }

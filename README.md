@@ -14,6 +14,12 @@ Dialog tampil sebagai subtitle dengan nama pembicara dan efek suara. Rekaman dia
 
 Cerita, timing, dan arahan ekspresi tersedia di [STORYBOARD-03.md](STORYBOARD-03.md). Aturan kreatif, animasi, kamera, dan workflow tersedia di [AGENTS.md](AGENTS.md).
 
+## Preview Pintu Dimas Salah Tujuan!
+
+Pilih komposisi **PintuDimasSalahTujuan** di Studio untuk membuka adaptasi [STORYBOARD-04.md](STORYBOARD-04.md). Preview berdurasi **74,5 detik**, terdiri dari **16 shot**, pada 1080 × 1920 dan 30 fps. Timing kamera, subtitle, VO, dan efek suara ada di `src/episodes/pintu-dimas.json`.
+
+Field `narration` berisi rentang waktu, teks narasi Dimas, fase cerita, arahan pembacaan, dan ekspresi tokoh. Dimas membuka dengan “Bayangin kalau pintu kamarmu…” lalu beralih ke pengalamannya dengan “aku”. Studio memutar 18 rekaman ElevenLabs dari `public/audio/pintu-dimas-vo/` sesuai urutan waktu di `audio.vo`. Klip `11.mp3` sampai `18.mp3` mengisi bagian cerita di antara klip awal. Area subtitle menampilkan narasi sesuai rentang setiap klip. Cue dialog adegan memandu animasi karakter.
+
 ## Menjalankan preview
 
 Gunakan Node.js dan npm, lalu jalankan dari folder proyek.
