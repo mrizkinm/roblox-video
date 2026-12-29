@@ -1,0 +1,35 @@
+{
+  "id": "friend-returns",
+  "speaker": "Rafi",
+  "text": "Dim, ini es titipan kakakmu.",
+  "src": "audio/brother-drama-vo/friend-returns-continuity.mp3",
+  "rate": "+4%",
+  "pitch": "+27Hz",
+  "words": [
+    {
+      "text": "Dim",
+      "start": 0.099041,
+      "end": 0.567791
+    },
+    {
+      "text": "ini",
+      "start": 0.820208,
+      "end": 1.048541
+    },
+    {
+      "text": "es",
+      "start": 1.048541,
+      "end": 1.192791
+    },
+    {
+      "text": "titipan",
+      "start": 1.192791,
+      "end": 1.553374
+    },
+    {
+      "text": "kakakmu",
+      "start": 1.553375,
+      "end": 2.142333
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "buy-ice",
+  "speaker": "Rafi",
+  "text": "Santai, Dim. Kak, beli tiga, ya.",
+  "src": "audio/brother-drama-vo/buy-ice-natural.wav",
+  "rate": "+4%",
+  "pitch": "+27Hz",
+  "words": [
+    {
+      "text": "Santai",
+      "start": 0.1,
+      "end": 0.833166
+    },
+    {
+      "text": "Dim",
+      "start": 1.013458,
+      "end": 1.530291
+    },
+    {
+      "text": "Kak",
+      "start": 2.332708,
+      "end": 2.801458
+    },
+    {
+      "text": "beli",
+      "start": 2.99375,
+      "end": 3.210083
+    },
+    {
+      "text": "tiga",
+      "start": 3.210083,
+      "end": 3.450458
+    },
+    {
+      "text": "ya",
+      "start": 3.666833,
+      "end": 4.123583
+    }
+  ]
+}

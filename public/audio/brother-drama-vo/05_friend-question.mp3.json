@@ -1,0 +1,30 @@
+{
+  "id": "friend-question",
+  "speaker": "Rafi",
+  "text": "Dim, itu kakakmu, ya?",
+  "src": "audio/brother-drama-vo/05_friend-question.mp3",
+  "words": [
+    {
+      "text": "Dim",
+      "start": 0.1,
+      "end": 0.644541
+    },
+    {
+      "text": "itu",
+      "start": 0.892083,
+      "end": 1.114833
+    },
+    {
+      "text": "kakakmu",
+      "start": 1.114833,
+      "end": 1.770791
+    },
+    {
+      "text": "ya",
+      "start": 2.005958,
+      "end": 2.426749
+    }
+  ],
+  "rate": "+1%",
+  "pitch": "+27Hz"
+}

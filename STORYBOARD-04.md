@@ -1,7 +1,66 @@
 # Pintu Dimas Salah Tujuan!
 
-**Serial Dimas · draf cerita · 74,5 detik · 16 shot · 9:16 · 30 fps**
+**Serial Dimas · Preview V2 aktif · 64,43 detik · 16 shot utama · 9:16 · 30 fps**
 
+## V2 — Pacing dan ekspresi (29 Desember 2026)
+
+**Status: preview Studio, belum final.** 64,43 detik / 1.933 frame / 16 shot utama dengan insert reaksi. Komposisi `PintuDimasSalahTujuan`, konfigurasi `src/episodes/pintu-dimas-paced.json`. Bagian storyboard di bawah mencatat versi 74,5 detik; gunakan timing V2 berikut sebagai sumber aktif.
+
+- Narasi orang pertama tetap utuh. Hook mulai kira-kira 0,23 detik. Tempo ringan berbeda menurut delivery (antusias 1,095x, ironis 1,085x, tegang 1,12x, lembut 1,045x) memakai atempo agar pitch tidak diubah; semua VO dan SFX asli disimpan. Tidak ada rekaman dialog tokoh baru.
+- Enam emosi CanvasTexture tetap dipakai; efek reaksi kepala dan tangan bebas mengikuti beat narasi, tidak merusak kontak kunci, HP, dan pintu. Mulut berbicara menggunakan tekstur sesuai emosi. Kamera reaksi memperlihatkan wajah Dimas ketika panik, yakin, marah, sedih, lega; kamera reveal tetap memperlihatkan tujuan pintu.
+- Subtitle narator dipecah menjadi 44 frasa dan waktunya mengikuti alignment transkripsi lokal. Cue dialog tetap untuk koreografi, bukan lip-sync fonem. Urutan rekaman fisik 04–10 sebelum koreksi tidak sesuai naskah; lihat tabel VO di bawah.
+
+- BGM orisinal aktif: Soft Minimal, electric piano lembut, bass jarang dan tekstur perkusi tipis; tanpa kick/snare atau melodi dominan, level 0,25. Musik berada di belakang VO, dengan penurunan level saat menunggu mikrofon. VO dan efek suara tidak berubah. Alternatif sebelumnya disimpan tetapi tidak aktif.
+
+- Framing reaksi dibuat lebih renggang agar tangan dan properti terbaca, terutama Bu Rini dan scene jendela; close-up akhir tetap rapat secara selektif. Tabel timing tetap sama.
+
+### Timing shot V2 (akhir eksklusif)
+
+| Shot | Detik mulai–akhir | Frame mulai–akhir |
+| --- | --- | --- |
+| stage-hook | 0,000 – 3,000 | 0 – 90 |
+| stage-reverse | 3,000 – 6,433 | 90 – 193 |
+| queue-photo | 6,433 – 11,100 | 193 – 333 |
+| own-window | 11,100 – 14,067 | 333 – 422 |
+| recording | 14,067 – 17,467 | 422 – 524 |
+| listen-through-window | 17,467 – 22,133 | 524 – 664 |
+| bench-reveal | 22,133 – 26,333 | 664 – 790 |
+| text-fikri | 26,333 – 30,067 | 790 – 902 |
+| fikri-calls | 30,067 – 33,267 | 902 – 998 |
+| mic-interrupts | 33,267 – 37,167 | 998 – 1115 |
+| wait-for-mic | 37,167 – 41,400 | 1115 – 1242 |
+| mic-quiet | 41,400 – 45,867 | 1242 – 1376 |
+| key-handoff | 45,867 – 51,800 | 1376 – 1554 |
+| ice-served | 51,800 – 54,867 | 1554 – 1646 |
+| last-message | 54,867 – 60,900 | 1646 – 1827 |
+| toothbrush-mic | 60,900 – 64,433 | 1827 – 1933 |
+
+### VO V2 — pemetaan yang sudah diperiksa isi rekamannya
+
+| Klip WAV logis | MP3 asli | Detik | Teks narasi | Delivery | Emosi |
+| --- | --- | --- | --- | --- | --- |
+| 01.wav | 01.mp3 | 0,233 – 6,167 | Bayangin kalau pintu kamarmu nyambung ke tempat terakhir namamu disebut. Aku ngalamin itu. | antusias | panic |
+| 02.wav | 02.mp3 | 6,533 – 11,033 | Kunci es stik Fikri ada di sakuku. Gampang, tinggal buka pintu lagi. | ironis | smug |
+| 11.wav | 11.mp3 | 11,400 – 14,067 | Loh, aku lihat jendela kamarku sendiri! | tegang | panic |
+| 12.wav | 12.mp3 | 14,433 – 17,300 | Di HP Bu Rini, Pak Dedi nyebut namaku. | tegang | sad |
+| 03.wav | 03.mp3 | 17,667 – 22,033 | Aku malah sampai di teras sendiri. Terus HP Bu Rini bunyi lagi. | tegang | sad |
+| 04.wav | 06.mp3 | 22,400 – 26,067 | Aku baru paham. Nama dari rekaman juga dihitung! | tegang | panic |
+| 05.wav | 07.mp3 | 26,433 – 29,933 | Kalau Fikri manggil dari lapak, aku bisa langsung antar kuncinya. | antusias | smug |
+| 13.wav | 13.mp3 | 30,300 – 34,100 | Aku denger Fikri manggil. Eh, mikrofon Pak Dedi nyala lagi. | tegang | panic |
+| 06.wav | 09.mp3 | 34,167 – 36,967 | Pak Dedi keduluan lagi! Aku balik ke panggung! | tegang | angry |
+| 07.wav | 04.mp3 | 37,333 – 41,267 | Aku cuma butuh mikrofonnya diam dua detik. Fikri, coba lagi. | tegang | sad |
+| 08.wav | 10.mp3 | 41,533 – 44,200 | Kali ini, aku tunggu sampai hening. | tegang | panic |
+| 14.wav | 14.mp3 | 44,333 – 46,100 | Aku dipanggil Fikri lagi. | antusias | calm |
+| 09.wav | 05.mp3 | 46,200 – 50,200 | Akhirnya aku lihat Fikri. Kuncinya sampai juga. | lembut | calm |
+| 15.wav | 15.mp3 | 50,233 – 51,800 | Aku lepas kuncinya. | lembut | happy |
+| 16.wav | 16.mp3 | 52,333 – 54,867 | Aku lihat anak minta es stroberi. | lembut | happy |
+| 10.wav | 08.mp3 | 55,067 – 58,600 | Aku kirim satu pesan. Tolong jangan sebut namaku. | ironis | smug |
+| 17.wav | 17.mp3 | 58,667 – 60,867 | Eh, namaku malah dibacain! | ironis | panic |
+| 18.wav | 18.mp3 | 61,100 – 64,133 | Aku mau sikat gigi. Eh, siapa yang manggil? | ironis | calm |
+
+---
+
+## Storyboard versi awal (historis)
 ## Hook
 
 > “Bayangin kalau pintu kamarmu nyambung ke tempat terakhir namamu disebut. Aku ngalamin itu.”

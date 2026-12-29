@@ -1,0 +1,65 @@
+{
+  "id": "warm-ending",
+  "speaker": "Dimas",
+  "text": "Dia tetap tersenyum, seperti kemarin. Tapi kali ini, aku nggak pergi.",
+  "src": "audio/brother-drama-vo/18_warm-ending-emotional.wav",
+  "rate": "varied",
+  "pitch": "+0Hz",
+  "words": [
+    {
+      "text": "Dia",
+      "start": 0.100791,
+      "end": 0.358499
+    },
+    {
+      "text": "tetap",
+      "start": 0.3585,
+      "end": 0.603333
+    },
+    {
+      "text": "tersenyum",
+      "start": 0.603333,
+      "end": 1.286333
+    },
+    {
+      "text": "seperti",
+      "start": 1.544083,
+      "end": 1.943541
+    },
+    {
+      "text": "kemarin",
+      "start": 1.943541,
+      "end": 2.536332
+    },
+    {
+      "text": "Tapi",
+      "start": 3.2571243333333335,
+      "end": 3.5277073333333333
+    },
+    {
+      "text": "kali",
+      "start": 3.5277083333333334,
+      "end": 3.7081243333333336
+    },
+    {
+      "text": "ini",
+      "start": 3.7081243333333336,
+      "end": 4.172040333333333
+    },
+    {
+      "text": "aku",
+      "start": 4.442666333333333,
+      "end": 4.700416333333333
+    },
+    {
+      "text": "nggak",
+      "start": 4.700416333333333,
+      "end": 4.855041333333333
+    },
+    {
+      "text": "pergi",
+      "start": 4.855041333333333,
+      "end": 5.357624333333334
+    }
+  ]
+}

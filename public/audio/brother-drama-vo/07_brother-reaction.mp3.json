@@ -1,0 +1,45 @@
+{
+  "id": "brother-reaction",
+  "speaker": "Dimas",
+  "text": "Dia dengar. Tapi tetap tersenyum ke arahku.",
+  "src": "audio/brother-drama-vo/07_brother-reaction.mp3",
+  "words": [
+    {
+      "text": "Dia",
+      "start": 0.1,
+      "end": 0.507625
+    },
+    {
+      "text": "dengar",
+      "start": 0.507625,
+      "end": 1.091875
+    },
+    {
+      "text": "Tapi",
+      "start": 2.008708,
+      "end": 2.334791
+    },
+    {
+      "text": "tetap",
+      "start": 2.334791,
+      "end": 2.620124
+    },
+    {
+      "text": "tersenyum",
+      "start": 2.620125,
+      "end": 3.095666
+    },
+    {
+      "text": "ke",
+      "start": 3.095666,
+      "end": 3.163582
+    },
+    {
+      "text": "arahku",
+      "start": 3.163583,
+      "end": 3.856499
+    }
+  ],
+  "rate": "-8%",
+  "pitch": "+3Hz"
+}

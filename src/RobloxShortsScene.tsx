@@ -40,7 +40,13 @@ export const RobloxShortsScene = (episode: Episode) => {
   const narration = activeInterval(episode.narration ?? [], frame, fps);
   const dialogue = activeInterval(episode.subtitles, frame, fps);
   const wrongDoor = episode.story === 'wrong-door';
-  const subtitle = narration ? {...narration, speaker: undefined, accent: undefined}
+  const expressive = episode.performance === 'expressive-v2';
+  const emotionStart = Math.max(0,...(episode.narration??[]).filter(n=>atFrame(n.start,fps)<=frame).map(n=>atFrame(n.start,fps)),...episode.expressions.filter(e=>atFrame(e.at,fps)<=frame).map(e=>atFrame(e.at,fps)));
+  const emotionAge = (frame-emotionStart)/fps;
+  const shortCaption=activeInterval(episode.captions??[],frame,fps);
+  const subtitle = expressive && episode.captions
+    ? shortCaption ? {...shortCaption,speaker:undefined,accent:undefined}:undefined
+    : narration ? {...narration, speaker: undefined, accent: undefined}
     : wrongDoor ? undefined : dialogue;
   const face = expressionAt(episode, frame, fps);
   const staged = episode.story === 'battery-delivery';
@@ -59,8 +65,8 @@ export const RobloxShortsScene = (episode: Episode) => {
     <VideoFonts>
     <AbsoluteFill style={{backgroundColor: atBazaar ? '#abdfff' : '#132038', color: '#fff6db', fontFamily: 'Nunito, sans-serif'}}>
       <ThreeCanvas width={width} height={height} dpr={1} camera={camera} shadows>
-        <CameraRig shot={shot} zoom={edit.zoom} filmOffset={edit.filmOffset} />
-        {wrongDoor ? <WrongDoorStory shot={shot} subtitle={dialogue} face={face} />
+        <CameraRig shot={shot} zoom={edit.zoom} filmOffset={edit.filmOffset} expressive={expressive} />
+        {wrongDoor ? <WrongDoorStory shot={shot} subtitle={dialogue} face={face} expressive={expressive} emotionAge={emotionAge} />
           : eggMarket ? <EggMarketStory shot={shot} />
           : mixup ? <BagMixupStory shot={shot} dimasFace={face} subtitle={subtitle} />
           : atBazaar ? <BazaarStory shot={shot} dimasFace={face} subtitle={subtitle} /> : <>
@@ -94,11 +100,16 @@ export const RobloxShortsScene = (episode: Episode) => {
       )}
       {subtitle && (atBazaar ? (
         <div style={{
-          position: 'absolute', bottom: 125, left: 105, right: 105, textAlign: 'center',
-          fontSize: 57, fontWeight: 800, lineHeight: 1.2, letterSpacing: -0.4, textWrap: 'balance', color: '#fffaf0',
+          // Portrait caption: symmetric side margins and a lower, visually balanced position.
+          // Apply to expressive-v2 (original composition remains a visual reference).
+          position: 'absolute', bottom: expressive ? height * 0.219 : 125,
+          left: expressive ? width * 0.185 : 105, right: expressive ? width * 0.185 : 105, textAlign: 'center',
+          fontSize: expressive ? 52 : 57, fontWeight: 800, lineHeight: 1.2, letterSpacing: -0.4, textWrap: 'balance', color: '#fffaf0',
         }}>
           <div style={{
-            display: 'inline-block', maxWidth: '100%', padding: '18px 32px 24px', borderRadius: 24,
+            display: 'inline-block', maxWidth: '100%', boxSizing: 'border-box',
+            padding: expressive ? '14px 24px 17px' : '18px 32px 24px', borderRadius: 24,
+            overflowWrap: 'break-word',
             background: 'rgba(32, 43, 62, 0.94)', boxShadow: '0 6px 18px rgba(31, 31, 45, 0.16)',
           }}>
             {subtitleLabel && <div style={{fontSize: 29, fontWeight: 700, color: '#ffcf79', marginBottom: 8, letterSpacing: 0.5}}>{subtitleLabel}</div>}

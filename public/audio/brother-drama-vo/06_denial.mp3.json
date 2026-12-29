@@ -1,0 +1,30 @@
+{
+  "id": "denial",
+  "speaker": "Dimas",
+  "text": "Bukan. Aku nggak kenal.",
+  "src": "audio/brother-drama-vo/06_denial.mp3",
+  "words": [
+    {
+      "text": "Bukan",
+      "start": 0.1,
+      "end": 0.785083
+    },
+    {
+      "text": "Aku",
+      "start": 1.588458,
+      "end": 1.912958
+    },
+    {
+      "text": "nggak",
+      "start": 1.913,
+      "end": 2.06925
+    },
+    {
+      "text": "kenal",
+      "start": 2.06925,
+      "end": 2.538
+    }
+  ],
+  "rate": "+4%",
+  "pitch": "+16Hz"
+}

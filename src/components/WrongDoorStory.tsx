@@ -101,11 +101,11 @@ const Stall = ({lid}: {lid:number}) => <group position={[0,0,-2.95]}>
 type ActorEntry = {pose:PersonPose; look:typeof dimasLook; seed:number; name?:string};
 const pose = (at:Vec3,yaw:number,scale=1):PersonPose => ({at,yaw,scale});
 
-export const WrongDoorStory = ({shot, subtitle, face}: {shot:Shot; subtitle?:Episode['subtitles'][number]; face:Face}) => {
+export const WrongDoorStory = ({shot, subtitle, face, expressive=false, emotionAge=0}: {shot:Shot; subtitle?:Episode['subtitles'][number]; face:Face; expressive?:boolean; emotionAge?:number}) => {
   const {progress:p}=useShotTime(shot);
   const time=shot.start+p*(shot.end-shot.start);
-  const faces=useMemo(createBazaarFaces,[]);
-  useEffect(()=>()=>Object.values(faces).forEach(({eyes,mouth})=>{eyes.dispose();mouth.dispose();}),[faces]);
+  const faces=useMemo(()=>createBazaarFaces(expressive),[expressive]);
+  useEffect(()=>()=>Object.values(faces).forEach(({eyes,mouth,talkMouth})=>{eyes.dispose();mouth.dispose();talkMouth?.dispose();}),[faces]);
   const phase=(a:number,b:number)=>ease((p-a)/(b-a));
   const stage=['stage-hook','stage-reverse','mic-interrupts','last-message','toothbrush-mic'].includes(shot.id);
   const terrace=shot.id==='own-window'||shot.id==='recording'||shot.id==='bench-reveal';
@@ -116,7 +116,7 @@ export const WrongDoorStory = ({shot, subtitle, face}: {shot:Shot; subtitle?:Epi
   const opening=['stage-hook','own-window','bench-reveal','mic-interrupts','key-handoff','toothbrush-mic'].includes(shot.id);
   const closing = shot.id === 'toothbrush-mic' ? phase(.88, 1)
     : shot.id === 'key-handoff' ? phase(.89, 1) * .1 : 0;
-  const open=opening ? phase(0.14,0.46)*(1-closing) : shot.id==='stage-reverse'||shot.id==='ice-served'?1-phase(.79,1):0;
+  const open=opening ? (expressive&&shot.id==="stage-hook"?phase(.05,.34):phase(.14,.46))*(1-closing) : shot.id==='stage-reverse'||shot.id==='ice-served'?1-phase(.79,1):0;
   const angle=-open*(shot.id==='key-handoff'?1.83:1.49);
   const actors:ActorEntry[]=[];
   const dimas=pose([0.69,0,1.04],opening||exterior?2.83:-0.65,0.83);
@@ -130,6 +130,7 @@ export const WrongDoorStory = ({shot, subtitle, face}: {shot:Shot; subtitle?:Epi
   let mic:Vec3|undefined;
   const add=(actor:PersonPose,look:ActorEntry['look'],seed:number,name?:string)=>{
     actor.speaking=subtitle?.speaker===name&&Boolean(name);
+    actor.expressiveMouth=expressive;
     actors.push({pose:actor,look,seed,name});
   };
   if (room||shot.id==='stage-reverse'||shot.id==='ice-served') {
@@ -161,6 +162,63 @@ export const WrongDoorStory = ({shot, subtitle, face}: {shot:Shot; subtitle?:Epi
     if (face==='panic') dimas.tilt=Math.sin(time*19)*.045;
     if (face==='smug') dimas.tilt=-.13;
     if (face==='sad') dimas.nod=.23;
+    if (expressive) {
+      // Short accent on a new emotional beat; leave any prop/door grip intact.
+      const beat=Math.max(0,emotionAge);
+      const attack=ease(beat/.13);
+      const accent=attack*(1-ease((beat-.18)/.55));
+      const freeSide=!dimas.right?'right':!dimas.left?'left':null;
+      const reachFree=(height:number,spread:number,front:number)=>{
+        if(!freeSide||accent<.015)return;
+        const side=freeSide==='right'?1:-1;
+        const rest:Vec3=[side*.48,1.2,.06];
+        const target:Vec3=[side*spread,height,front];
+        localGrip(dimas,freeSide,lerpPosition(rest,target,accent));
+      };
+      switch(face){
+        case 'panic':
+          dimas.tilt=(Math.sin(beat*22)*.075-.06)*accent;
+          dimas.nod=(dimas.nod??0)-.18*accent;
+          reachFree(1.76,.61,.29);
+          break;
+        case 'smug':
+          dimas.tilt=-.10-.055*accent;
+          dimas.nod=-.09-.08*accent;
+          reachFree(1.54,.52,.29);
+          break;
+        case 'angry':
+          dimas.nod=.12+.14*accent;
+          dimas.tilt=.06*accent;
+          reachFree(1.63,.55,.27);
+          break;
+        case 'sad':
+          dimas.nod=.19+.11*accent;
+          dimas.tilt=.07;
+          break;
+        case 'happy':
+          dimas.nod=-.09*Math.sin(Math.PI*accent);
+          dimas.tilt=.045*accent;
+          if(shot.id!=='key-handoff' || p>.84) reachFree(1.95,.61,.23);
+          if(!dimas.right&&!dimas.left) dimas.reactionLift=.09*accent;
+          break;
+        case 'calm':
+          dimas.nod=.035+.05*accent;
+          dimas.tilt=-.025*accent;
+          break;
+      }
+      // Celebrate only after the handoff, not before the key changes hands.
+      if(shot.id==='stage-reverse')dimas.look=-.60;
+      if(['own-window','bench-reveal','mic-interrupts','toothbrush-mic'].includes(shot.id)&&p>.55){
+        dimas.look=-.56*phase(.55,.72);
+      }
+      if(shot.id==='key-handoff'&&p>.83){
+        // Turn after the key has fully moved to Fikri's independent grip.
+        dimas.yaw=3.60-1.90*phase(.80,.89);
+        localGrip(dimas,'right',[.46,1.23,.08]);
+        localGrip(dimas,'left',[-.50,1.49+.46*phase(.83,.94),.30]);
+        dimas.nod=-.075*phase(.83,.95);
+      }
+    }
     if (shot.id === 'toothbrush-mic') dimas.look -= .47 * phase(.87, .97);
     add(dimas,dimasLook,0,'Dimas');
   }

@@ -1,0 +1,50 @@
+{
+  "id": "apology",
+  "speaker": "Dimas",
+  "text": "Kak... maaf soal kemarin. Aku bantu jualan, ya?",
+  "src": "audio/brother-drama-vo/13_apology.mp3",
+  "words": [
+    {
+      "text": "Kak",
+      "start": 0.103416,
+      "end": 0.387499
+    },
+    {
+      "text": "maaf",
+      "start": 0.415916,
+      "end": 0.771041
+    },
+    {
+      "text": "soal",
+      "start": 0.771041,
+      "end": 1.026707
+    },
+    {
+      "text": "kemarin",
+      "start": 1.026708,
+      "end": 1.680124
+    },
+    {
+      "text": "Aku",
+      "start": 2.636916,
+      "end": 2.977832
+    },
+    {
+      "text": "bantu",
+      "start": 2.977833,
+      "end": 3.261916
+    },
+    {
+      "text": "jualan",
+      "start": 3.261916,
+      "end": 3.929541
+    },
+    {
+      "text": "ya",
+      "start": 4.185208,
+      "end": 4.668166
+    }
+  ],
+  "rate": "-12%",
+  "pitch": "+5Hz"
+}

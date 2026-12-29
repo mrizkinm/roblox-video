@@ -1,0 +1,40 @@
+{
+  "id": "return-realize",
+  "speaker": "Dimas",
+  "text": "Aku terdiam. Es itu masih buatku.",
+  "src": "audio/brother-drama-vo/return-realize.mp3",
+  "rate": "-7%",
+  "pitch": "+4Hz",
+  "words": [
+    {
+      "text": "Aku",
+      "start": 0.1,
+      "end": 0.489791
+    },
+    {
+      "text": "terdiam",
+      "start": 0.489791,
+      "end": 1.242499
+    },
+    {
+      "text": "Es",
+      "start": 2.147708,
+      "end": 2.376208
+    },
+    {
+      "text": "itu",
+      "start": 2.376208,
+      "end": 2.618124
+    },
+    {
+      "text": "masih",
+      "start": 2.618125,
+      "end": 2.913833
+    },
+    {
+      "text": "buatku",
+      "start": 2.913833,
+      "end": 3.545541
+    }
+  ]
+}

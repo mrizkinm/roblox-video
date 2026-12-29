@@ -1,0 +1,65 @@
+{
+  "id": "school-gate",
+  "speaker": "Dimas",
+  "text": "Pas pulang sekolah, aku lihat Kak Fikri jualan es di gerbang.",
+  "src": "audio/brother-drama-vo/04_school-gate.mp3",
+  "words": [
+    {
+      "text": "Pas",
+      "start": 0.105791,
+      "end": 0.262041
+    },
+    {
+      "text": "pulang",
+      "start": 0.262041,
+      "end": 0.451791
+    },
+    {
+      "text": "sekolah",
+      "start": 0.451791,
+      "end": 1.009832
+    },
+    {
+      "text": "aku",
+      "start": 1.233041,
+      "end": 1.422749
+    },
+    {
+      "text": "lihat",
+      "start": 1.42275,
+      "end": 1.645958
+    },
+    {
+      "text": "Kak",
+      "start": 1.646,
+      "end": 1.757583
+    },
+    {
+      "text": "Fikri",
+      "start": 1.757583,
+      "end": 2.003124
+    },
+    {
+      "text": "jualan",
+      "start": 2.003125,
+      "end": 2.293291
+    },
+    {
+      "text": "es",
+      "start": 2.293291,
+      "end": 2.483041
+    },
+    {
+      "text": "di",
+      "start": 2.483041,
+      "end": 2.561166
+    },
+    {
+      "text": "gerbang",
+      "start": 2.561166,
+      "end": 3.063416
+    }
+  ],
+  "rate": "+12%",
+  "pitch": "+10Hz"
+}

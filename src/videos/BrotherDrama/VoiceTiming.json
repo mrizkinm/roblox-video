@@ -1,0 +1,957 @@
+{
+  "hook": {
+    "startFrame": 0,
+    "endFrame": 80,
+    "voiceStart": 0.1,
+    "voiceEnd": 2.3194166666666667,
+    "speaker": "Dimas",
+    "text": "Aku pernah pura-pura nggak kenal kakakku sendiri.",
+    "words": [
+      {
+        "text": "Aku",
+        "start": 0.19313,
+        "end": 0.44224
+      },
+      {
+        "text": "pernah",
+        "start": 0.44224,
+        "end": 0.66968
+      },
+      {
+        "text": "pura-pura",
+        "start": 0.66968,
+        "end": 1.01625
+      },
+      {
+        "text": "nggak",
+        "start": 1.01629,
+        "end": 1.15707
+      },
+      {
+        "text": "kenal",
+        "start": 1.15707,
+        "end": 1.3845
+      },
+      {
+        "text": "kakakku",
+        "start": 1.3845,
+        "end": 1.68775
+      },
+      {
+        "text": "sendiri",
+        "start": 1.68779,
+        "end": 2.18598
+      }
+    ]
+  },
+  "shoe": {
+    "startFrame": 80,
+    "endFrame": 173,
+    "voiceStart": 0.06666666666666667,
+    "voiceEnd": 2.9185000000000003,
+    "speaker": "Dimas",
+    "text": "Pagi itu, sepatu futsalku hampir jebol.",
+    "words": [
+      {
+        "text": "Pagi",
+        "start": 0.1614,
+        "end": 0.41196
+      },
+      {
+        "text": "itu",
+        "start": 0.41196,
+        "end": 0.87727
+      },
+      {
+        "text": "sepatu",
+        "start": 1.13977,
+        "end": 1.48573
+      },
+      {
+        "text": "futsalku",
+        "start": 1.48573,
+        "end": 1.96297
+      },
+      {
+        "text": "hampir",
+        "start": 1.96301,
+        "end": 2.26125
+      },
+      {
+        "text": "jebol",
+        "start": 2.26125,
+        "end": 2.78621
+      }
+    ]
+  },
+  "promise": {
+    "startFrame": 173,
+    "endFrame": 310,
+    "voiceStart": 0.13333333333333333,
+    "voiceEnd": 4.399333333333334,
+    "speaker": "Fikri",
+    "text": "Tenang, Dim. Kakak usahain penggantinya.",
+    "words": [
+      {
+        "text": "Tenang",
+        "start": 0.23141,
+        "end": 0.84437
+      },
+      {
+        "text": "Dim",
+        "start": 1.09756,
+        "end": 1.67056
+      },
+      {
+        "text": "Kakak",
+        "start": 2.56973,
+        "end": 2.88953
+      },
+      {
+        "text": "usahain",
+        "start": 2.88953,
+        "end": 3.4092
+      },
+      {
+        "text": "penggantinya",
+        "start": 3.4092,
+        "end": 4.26203
+      }
+    ]
+  },
+  "school-gate": {
+    "startFrame": 310,
+    "endFrame": 415,
+    "voiceStart": 0.06666666666666667,
+    "voiceEnd": 3.095375,
+    "speaker": "Dimas",
+    "text": "Pas pulang sekolah, aku lihat Kak Fikri jualan es di gerbang.",
+    "words": [
+      {
+        "text": "Pas",
+        "start": 0.16669,
+        "end": 0.31442
+      },
+      {
+        "text": "pulang",
+        "start": 0.31442,
+        "end": 0.49382
+      },
+      {
+        "text": "sekolah",
+        "start": 0.49382,
+        "end": 1.02142
+      },
+      {
+        "text": "aku",
+        "start": 1.23246,
+        "end": 1.41182
+      },
+      {
+        "text": "lihat",
+        "start": 1.41182,
+        "end": 1.62286
+      },
+      {
+        "text": "Kak",
+        "start": 1.6229,
+        "end": 1.72839
+      },
+      {
+        "text": "Fikri",
+        "start": 1.72839,
+        "end": 1.96054
+      },
+      {
+        "text": "jualan",
+        "start": 1.96054,
+        "end": 2.23489
+      },
+      {
+        "text": "es",
+        "start": 2.23489,
+        "end": 2.41429
+      },
+      {
+        "text": "di",
+        "start": 2.41429,
+        "end": 2.48815
+      },
+      {
+        "text": "gerbang",
+        "start": 2.48815,
+        "end": 2.96301
+      }
+    ]
+  },
+  "friend-question": {
+    "startFrame": 415,
+    "endFrame": 498,
+    "voiceStart": 0.1,
+    "voiceEnd": 2.572,
+    "speaker": "Rafi",
+    "text": "Dim, itu kakakmu, ya?",
+    "words": [
+      {
+        "text": "Dim",
+        "start": 0.19631,
+        "end": 0.72075
+      },
+      {
+        "text": "itu",
+        "start": 0.95915,
+        "end": 1.17368
+      },
+      {
+        "text": "kakakmu",
+        "start": 1.17368,
+        "end": 1.80542
+      },
+      {
+        "text": "ya",
+        "start": 2.03191,
+        "end": 2.43717
+      }
+    ]
+  },
+  "denial": {
+    "startFrame": 498,
+    "endFrame": 591,
+    "voiceStart": 0.13333333333333333,
+    "voiceEnd": 2.8113333333333332,
+    "speaker": "Dimas",
+    "text": "Bukan. Aku nggak kenal.",
+    "words": [
+      {
+        "text": "Bukan",
+        "start": 0.23333,
+        "end": 0.91842
+      },
+      {
+        "text": "Aku",
+        "start": 1.72179,
+        "end": 2.04629
+      },
+      {
+        "text": "nggak",
+        "start": 2.04633,
+        "end": 2.20258
+      },
+      {
+        "text": "kenal",
+        "start": 2.20258,
+        "end": 2.67133
+      }
+    ]
+  },
+  "brother-reaction": {
+    "startFrame": 591,
+    "endFrame": 723,
+    "voiceStart": 0.1,
+    "voiceEnd": 4.0965,
+    "speaker": "Dimas",
+    "text": "Dia dengar. Tapi tetap tersenyum ke arahku.",
+    "words": [
+      {
+        "text": "Dia",
+        "start": 0.2,
+        "end": 0.60762
+      },
+      {
+        "text": "dengar",
+        "start": 0.60762,
+        "end": 1.19188
+      },
+      {
+        "text": "Tapi",
+        "start": 2.10871,
+        "end": 2.43479
+      },
+      {
+        "text": "tetap",
+        "start": 2.43479,
+        "end": 2.72012
+      },
+      {
+        "text": "tersenyum",
+        "start": 2.72012,
+        "end": 3.19567
+      },
+      {
+        "text": "ke",
+        "start": 3.19567,
+        "end": 3.26358
+      },
+      {
+        "text": "arahku",
+        "start": 3.26358,
+        "end": 3.9565
+      }
+    ]
+  },
+  "ignored-ice": {
+    "startFrame": 723,
+    "endFrame": 849,
+    "voiceStart": 0.1,
+    "voiceEnd": 3.9962916666666666,
+    "speaker": "Dimas",
+    "text": "Kakak masih nyodorin es favoritku. Aku malah pergi.",
+    "words": [
+      {
+        "text": "Kakak",
+        "start": 0.19749,
+        "end": 0.49446
+      },
+      {
+        "text": "masih",
+        "start": 0.49446,
+        "end": 0.72954
+      },
+      {
+        "text": "nyodorin",
+        "start": 0.72958,
+        "end": 1.08838
+      },
+      {
+        "text": "es",
+        "start": 1.08838,
+        "end": 1.26162
+      },
+      {
+        "text": "favoritku",
+        "start": 1.26162,
+        "end": 1.9669
+      },
+      {
+        "text": "Aku",
+        "start": 2.79639,
+        "end": 3.10573
+      },
+      {
+        "text": "malah",
+        "start": 3.10573,
+        "end": 3.32844
+      },
+      {
+        "text": "pergi",
+        "start": 3.32844,
+        "end": 3.86048
+      }
+    ]
+  },
+  "night-count": {
+    "startFrame": 849,
+    "endFrame": 947,
+    "voiceStart": 0.06666666666666667,
+    "voiceEnd": 3.0372500000000002,
+    "speaker": "Dimas",
+    "text": "Malamnya, aku lihat Kakak menghitung uang receh.",
+    "words": [
+      {
+        "text": "Malamnya",
+        "start": 0.16401,
+        "end": 0.88585
+      },
+      {
+        "text": "aku",
+        "start": 1.15965,
+        "end": 1.38367
+      },
+      {
+        "text": "lihat",
+        "start": 1.38367,
+        "end": 1.62013
+      },
+      {
+        "text": "Kakak",
+        "start": 1.62013,
+        "end": 1.84415
+      },
+      {
+        "text": "menghitung",
+        "start": 1.84415,
+        "end": 2.20507
+      },
+      {
+        "text": "uang",
+        "start": 2.20507,
+        "end": 2.36688
+      },
+      {
+        "text": "receh",
+        "start": 2.36688,
+        "end": 2.90204
+      }
+    ]
+  },
+  "envelope": {
+    "startFrame": 947,
+    "endFrame": 1063,
+    "voiceStart": 0.1,
+    "voiceEnd": 3.5387083333333336,
+    "speaker": "Dimas",
+    "text": "Di amplop itu ada tulisan: Sepatu futsal Dimas.",
+    "words": [
+      {
+        "text": "Di",
+        "start": 0.20133,
+        "end": 0.37237
+      },
+      {
+        "text": "amplop",
+        "start": 0.37238,
+        "end": 0.66183
+      },
+      {
+        "text": "itu",
+        "start": 0.66183,
+        "end": 0.925
+      },
+      {
+        "text": "ada",
+        "start": 0.925,
+        "end": 1.09604
+      },
+      {
+        "text": "tulisan",
+        "start": 1.09604,
+        "end": 1.75392
+      },
+      {
+        "text": "Sepatu",
+        "start": 2.03025,
+        "end": 2.43812
+      },
+      {
+        "text": "futsal",
+        "start": 2.43817,
+        "end": 2.81975
+      },
+      {
+        "text": "Dimas",
+        "start": 2.81975,
+        "end": 3.39871
+      }
+    ]
+  },
+  "regret": {
+    "startFrame": 1063,
+    "endFrame": 1241,
+    "voiceStart": 0.1,
+    "voiceEnd": 5.556875,
+    "speaker": "Dimas",
+    "text": "Padahal sepatunya sendiri juga sudah rusak. Aku malah malu mengakuinya.",
+    "words": [
+      {
+        "text": "Padahal",
+        "start": 0.20308,
+        "end": 0.69467
+      },
+      {
+        "text": "sepatunya",
+        "start": 0.69467,
+        "end": 1.21433
+      },
+      {
+        "text": "sendiri",
+        "start": 1.21433,
+        "end": 1.64971
+      },
+      {
+        "text": "juga",
+        "start": 1.64971,
+        "end": 1.9025
+      },
+      {
+        "text": "sudah",
+        "start": 1.90254,
+        "end": 2.16937
+      },
+      {
+        "text": "rusak",
+        "start": 2.16938,
+        "end": 2.75925
+      },
+      {
+        "text": "Aku",
+        "start": 3.70338,
+        "end": 4.04046
+      },
+      {
+        "text": "malah",
+        "start": 4.04046,
+        "end": 4.29325
+      },
+      {
+        "text": "malu",
+        "start": 4.29325,
+        "end": 4.532
+      },
+      {
+        "text": "mengakuinya",
+        "start": 4.53204,
+        "end": 5.41687
+      }
+    ]
+  },
+  "return": {
+    "startFrame": 1241,
+    "endFrame": 1331,
+    "voiceStart": 0.06666666666666667,
+    "voiceEnd": 2.5335,
+    "speaker": "Dimas",
+    "text": "Besoknya, aku datang ke gerobaknya.",
+    "words": [
+      {
+        "text": "Besoknya",
+        "start": 0.16284,
+        "end": 0.89616
+      },
+      {
+        "text": "aku",
+        "start": 1.14861,
+        "end": 1.37702
+      },
+      {
+        "text": "datang",
+        "start": 1.37702,
+        "end": 1.66554
+      },
+      {
+        "text": "ke",
+        "start": 1.66554,
+        "end": 1.72565
+      },
+      {
+        "text": "gerobaknya",
+        "start": 1.72565,
+        "end": 2.39886
+      }
+    ]
+  },
+  "return-chat": {
+    "startFrame": 1331,
+    "endFrame": 1415,
+    "voiceStart": 0.1,
+    "voiceEnd": 2.043458333333333,
+    "speaker": "Rafi",
+    "text": "Kak, es stroberinya berapa?",
+    "words": [
+      {
+        "text": "Kak",
+        "start": 0.19596,
+        "end": 0.61521
+      },
+      {
+        "text": "es",
+        "start": 0.84811,
+        "end": 0.98784
+      },
+      {
+        "text": "stroberinya",
+        "start": 0.98784,
+        "end": 1.39542
+      },
+      {
+        "text": "berapa",
+        "start": 1.39542,
+        "end": 1.90781
+      }
+    ]
+  },
+  "return-gift": {
+    "startFrame": 1415,
+    "endFrame": 1654,
+    "voiceStart": 0.13333333333333333,
+    "voiceEnd": 7.720666666666667,
+    "speaker": "Fikri",
+    "text": "Dua ribu. Oh iya, titip satu buat Dimas, ya. Dia adik Kakak, paling suka stroberi.",
+    "words": [
+      {
+        "text": "Dua",
+        "start": 0.23042,
+        "end": 0.55809
+      },
+      {
+        "text": "ribu",
+        "start": 0.55809,
+        "end": 1.05566
+      },
+      {
+        "text": "Oh",
+        "start": 1.86876,
+        "end": 2.06293
+      },
+      {
+        "text": "iya",
+        "start": 2.06293,
+        "end": 2.5241
+      },
+      {
+        "text": "titip",
+        "start": 2.79108,
+        "end": 3.07021
+      },
+      {
+        "text": "satu",
+        "start": 3.07021,
+        "end": 3.31293
+      },
+      {
+        "text": "buat",
+        "start": 3.31293,
+        "end": 3.48283
+      },
+      {
+        "text": "Dimas",
+        "start": 3.48283,
+        "end": 3.96826
+      },
+      {
+        "text": "ya",
+        "start": 4.13816,
+        "end": 4.55078
+      },
+      {
+        "text": "Dia",
+        "start": 5.36388,
+        "end": 5.59447
+      },
+      {
+        "text": "adik",
+        "start": 5.59447,
+        "end": 5.7765
+      },
+      {
+        "text": "Kakak",
+        "start": 5.7765,
+        "end": 6.26194
+      },
+      {
+        "text": "paling",
+        "start": 6.48038,
+        "end": 6.71096
+      },
+      {
+        "text": "suka",
+        "start": 6.71096,
+        "end": 6.92941
+      },
+      {
+        "text": "stroberi",
+        "start": 6.92941,
+        "end": 7.58475
+      }
+    ]
+  },
+  "return-realize": {
+    "startFrame": 1654,
+    "endFrame": 1776,
+    "voiceStart": 0.1,
+    "voiceEnd": 3.7855416666666666,
+    "speaker": "Dimas",
+    "text": "Aku terdiam. Es itu masih buatku.",
+    "words": [
+      {
+        "text": "Aku",
+        "start": 0.2,
+        "end": 0.58979
+      },
+      {
+        "text": "terdiam",
+        "start": 0.58979,
+        "end": 1.3425
+      },
+      {
+        "text": "Es",
+        "start": 2.24771,
+        "end": 2.47621
+      },
+      {
+        "text": "itu",
+        "start": 2.47621,
+        "end": 2.71812
+      },
+      {
+        "text": "masih",
+        "start": 2.71813,
+        "end": 3.01383
+      },
+      {
+        "text": "buatku",
+        "start": 3.01383,
+        "end": 3.64554
+      }
+    ]
+  },
+  "apology": {
+    "startFrame": 1776,
+    "endFrame": 1933,
+    "voiceStart": 0.13333333333333333,
+    "voiceEnd": 4.9415000000000004,
+    "speaker": "Dimas",
+    "text": "Kak... maaf soal kemarin. Aku bantu jualan, ya?",
+    "words": [
+      {
+        "text": "Kak",
+        "start": 0.23675,
+        "end": 0.52083
+      },
+      {
+        "text": "maaf",
+        "start": 0.54925,
+        "end": 0.90437
+      },
+      {
+        "text": "soal",
+        "start": 0.90437,
+        "end": 1.16004
+      },
+      {
+        "text": "kemarin",
+        "start": 1.16004,
+        "end": 1.81346
+      },
+      {
+        "text": "Aku",
+        "start": 2.77025,
+        "end": 3.11117
+      },
+      {
+        "text": "bantu",
+        "start": 3.11117,
+        "end": 3.39525
+      },
+      {
+        "text": "jualan",
+        "start": 3.39525,
+        "end": 4.06287
+      },
+      {
+        "text": "ya",
+        "start": 4.31854,
+        "end": 4.8015
+      }
+    ]
+  },
+  "forgive": {
+    "startFrame": 1933,
+    "endFrame": 2088,
+    "voiceStart": 0.13333333333333333,
+    "voiceEnd": 4.909458333333334,
+    "speaker": "Fikri",
+    "text": "Udah, Dim. Sini, bantu Kakak.",
+    "words": [
+      {
+        "text": "Udah",
+        "start": 0.23333,
+        "end": 1.01112
+      },
+      {
+        "text": "Dim",
+        "start": 1.26112,
+        "end": 1.85833
+      },
+      {
+        "text": "Sini",
+        "start": 2.79721,
+        "end": 3.49167
+      },
+      {
+        "text": "bantu",
+        "start": 3.78333,
+        "end": 4.2
+      },
+      {
+        "text": "Kakak",
+        "start": 4.2,
+        "end": 4.76946
+      }
+    ]
+  },
+  "friend-returns": {
+    "startFrame": 2088,
+    "endFrame": 2202,
+    "voiceStart": 0.1,
+    "voiceEnd": 2.2937083333333335,
+    "speaker": "Rafi",
+    "text": "Dim, ini es titipan kakakmu.",
+    "words": [
+      {
+        "text": "Dim",
+        "start": 0.1952,
+        "end": 0.64574
+      },
+      {
+        "text": "ini",
+        "start": 0.88836,
+        "end": 1.10783
+      },
+      {
+        "text": "es",
+        "start": 1.10783,
+        "end": 1.24647
+      },
+      {
+        "text": "titipan",
+        "start": 1.24647,
+        "end": 1.59306
+      },
+      {
+        "text": "kakakmu",
+        "start": 1.59306,
+        "end": 2.15914
+      }
+    ]
+  },
+  "introduce": {
+    "startFrame": 2202,
+    "endFrame": 2379,
+    "voiceStart": 0.13333333333333333,
+    "voiceEnd": 5.683166666666667,
+    "speaker": "Dimas",
+    "text": "Raf, maaf. Kemarin aku bohong. Dia kakakku.",
+    "words": [
+      {
+        "text": "Raf",
+        "start": 0.23039,
+        "end": 0.81821
+      },
+      {
+        "text": "maaf",
+        "start": 1.0058,
+        "end": 1.66868
+      },
+      {
+        "text": "Kemarin",
+        "start": 2.50851,
+        "end": 2.92123
+      },
+      {
+        "text": "aku",
+        "start": 2.92123,
+        "end": 3.12132
+      },
+      {
+        "text": "bohong",
+        "start": 3.12136,
+        "end": 3.69669
+      },
+      {
+        "text": "Dia",
+        "start": 4.53426,
+        "end": 4.87192
+      },
+      {
+        "text": "kakakku",
+        "start": 4.87192,
+        "end": 5.54729
+      }
+    ]
+  },
+  "buy-ice": {
+    "startFrame": 2379,
+    "endFrame": 2511,
+    "voiceStart": 0.1,
+    "voiceEnd": 4.174333333333333,
+    "speaker": "Rafi",
+    "text": "Santai, Dim. Kak, beli tiga, ya.",
+    "words": [
+      {
+        "text": "Santai",
+        "start": 0.19556,
+        "end": 0.89618
+      },
+      {
+        "text": "Dim",
+        "start": 1.06847,
+        "end": 1.56237
+      },
+      {
+        "text": "Kak",
+        "start": 2.32916,
+        "end": 2.77711
+      },
+      {
+        "text": "beli",
+        "start": 2.96086,
+        "end": 3.1676
+      },
+      {
+        "text": "tiga",
+        "start": 3.1676,
+        "end": 3.3973
+      },
+      {
+        "text": "ya",
+        "start": 3.60407,
+        "end": 4.04055
+      }
+    ]
+  },
+  "warm-ending": {
+    "startFrame": 2511,
+    "endFrame": 2812,
+    "voiceStart": 0.8,
+    "voiceEnd": 6.297625,
+    "speaker": "Dimas",
+    "text": "Dia tetap tersenyum, seperti kemarin. Tapi kali ini, aku nggak pergi.",
+    "words": [
+      {
+        "text": "Dia",
+        "start": 0.90079,
+        "end": 1.1585
+      },
+      {
+        "text": "tetap",
+        "start": 1.1585,
+        "end": 1.40333
+      },
+      {
+        "text": "tersenyum",
+        "start": 1.40333,
+        "end": 2.08633
+      },
+      {
+        "text": "seperti",
+        "start": 2.34408,
+        "end": 2.74354
+      },
+      {
+        "text": "kemarin",
+        "start": 2.74354,
+        "end": 3.33633
+      },
+      {
+        "text": "Tapi",
+        "start": 4.05712,
+        "end": 4.32771
+      },
+      {
+        "text": "kali",
+        "start": 4.32771,
+        "end": 4.50812
+      },
+      {
+        "text": "ini",
+        "start": 4.50812,
+        "end": 4.97204
+      },
+      {
+        "text": "aku",
+        "start": 5.24267,
+        "end": 5.50042
+      },
+      {
+        "text": "nggak",
+        "start": 5.50042,
+        "end": 5.65504
+      },
+      {
+        "text": "pergi",
+        "start": 5.65504,
+        "end": 6.15762
+      }
+    ]
+  }
+}

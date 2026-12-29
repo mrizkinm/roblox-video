@@ -3,7 +3,7 @@ import {cartoonFaces, type CartoonFace, type Face} from '../episode';
 export const isCartoonFace = (face: Face): face is CartoonFace =>
   (cartoonFaces as readonly Face[]).includes(face);
 
-export function paintCartoonFace(ctx: CanvasRenderingContext2D, face: CartoonFace) {
+export function paintCartoonFace(ctx: CanvasRenderingContext2D, face: CartoonFace, speaking = false) {
   const ink = '#301d31';
   ctx.lineCap = 'round';
   ctx.strokeStyle = ink;
@@ -42,7 +42,23 @@ export function paintCartoonFace(ctx: CanvasRenderingContext2D, face: CartoonFac
   ctx.strokeStyle = ink;
   ctx.lineWidth = 9;
   ctx.beginPath();
-  if (face === 'panic') {
+  if (speaking && face !== 'panic' && face !== 'happy') {
+    const leftY = face === 'sad' ? 273 : 251;
+    const rightY = face === 'smug' ? 236 : leftY;
+    const midY = face === 'sad' ? 242 : face === 'angry' ? 248 : 267;
+    ctx.moveTo(144,leftY);
+    ctx.quadraticCurveTo(192,midY,240,rightY);
+    ctx.quadraticCurveTo(192,face === 'sad' ? 295 : 310,144,leftY);
+    ctx.fill();
+    if (face === 'calm' || face === 'smug') {
+      ctx.fillStyle='#fff5e1';
+      ctx.beginPath();
+      ctx.moveTo(158,leftY+3);
+      ctx.quadraticCurveTo(192,midY+5,226,rightY+3);
+      ctx.quadraticCurveTo(192,midY+15,158,leftY+3);
+      ctx.fill();
+    }
+  } else if (face === 'panic') {
     ctx.ellipse(192, 273, 34, 41, 0, 0, Math.PI * 2);
     ctx.fill();
   } else if (face === 'happy') {

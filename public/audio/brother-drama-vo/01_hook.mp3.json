@@ -1,0 +1,45 @@
+{
+  "id": "hook",
+  "speaker": "Dimas",
+  "text": "Aku pernah pura-pura nggak kenal kakakku sendiri.",
+  "src": "audio/brother-drama-vo/01_hook.mp3",
+  "words": [
+    {
+      "text": "Aku",
+      "start": 0.097708,
+      "end": 0.359083
+    },
+    {
+      "text": "pernah",
+      "start": 0.359083,
+      "end": 0.597708
+    },
+    {
+      "text": "pura-pura",
+      "start": 0.597708,
+      "end": 0.961333
+    },
+    {
+      "text": "nggak",
+      "start": 0.961375,
+      "end": 1.109083
+    },
+    {
+      "text": "kenal",
+      "start": 1.109083,
+      "end": 1.347708
+    },
+    {
+      "text": "kakakku",
+      "start": 1.347708,
+      "end": 1.665874
+    },
+    {
+      "text": "sendiri",
+      "start": 1.665916,
+      "end": 2.188624
+    }
+  ],
+  "rate": "+10%",
+  "pitch": "+8Hz"
+}

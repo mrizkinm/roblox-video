@@ -1,0 +1,30 @@
+{
+  "id": "return-chat",
+  "speaker": "Rafi",
+  "text": "Kak, es stroberinya berapa?",
+  "src": "audio/brother-drama-vo/return-chat-natural.mp3",
+  "rate": "+4%",
+  "pitch": "+27Hz",
+  "words": [
+    {
+      "text": "Kak",
+      "start": 0.099041,
+      "end": 0.531749
+    },
+    {
+      "text": "es",
+      "start": 0.772125,
+      "end": 0.916333
+    },
+    {
+      "text": "stroberinya",
+      "start": 0.916333,
+      "end": 1.336999
+    },
+    {
+      "text": "berapa",
+      "start": 1.337,
+      "end": 1.865833
+    }
+  ]
+}

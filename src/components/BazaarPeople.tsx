@@ -30,14 +30,16 @@ export type PersonPose = {
   lean?: number;
   mouthOpen?: number;
   speaking?: boolean;
+  expressiveMouth?: boolean;
+  reactionLift?: number;
   seated?: boolean;
   right?: Hand;
   left?: Hand;
 };
 
-type FaceArt = {eyes: CanvasTexture; mouth: CanvasTexture};
+type FaceArt = {eyes: CanvasTexture; mouth: CanvasTexture; talkMouth?: CanvasTexture};
 
-export function createBazaarFaces(): Record<Face, FaceArt> {
+export function createBazaarFaces(expressive = false): Record<Face, FaceArt> {
   return Object.fromEntries(faceIds.map((face) => [face, {eyes: canvasTexture(384, 234, (ctx) => {
     if (isCartoonFace(face)) return paintCartoonFace(ctx, face);
     const ink = '#302530';
@@ -83,7 +85,10 @@ export function createBazaarFaces(): Record<Face, FaceArt> {
       ctx.quadraticCurveTo(193, face === 'worried' ? 227 : 287, 230, face === 'worried' ? 255 : 248);
       ctx.stroke();
     }
-  })}])) as Record<Face, FaceArt>;
+  }), ...(expressive ? {talkMouth: canvasTexture(384,150,(ctx)=>{
+    ctx.translate(0,-234);
+    paintCartoonFace(ctx,isCartoonFace(face)?face:face==='worried'?'sad':face==='surprised'?'panic':'calm',true);
+  })} : {})}])) as Record<Face, FaceArt>;
 }
 
 const axis = new Vector3(0, 1, 0);
@@ -212,7 +217,9 @@ export const BazaarPerson = ({look, pose, faces, time, seed = 0, background = fa
   const seated = pose.seated ? 0.33 : 0;
   const blinkAge = (time + seed * 0.83) % (3.74 + seed * 0.11);
   const eyes = blinkAge < 0.15 ? 0.08 + 0.92 * Math.abs(blinkAge - 0.075) / 0.075 : 1;
-  const talk = pose.speaking ? 0.32 + Math.abs(Math.sin(time * 19 + seed)) * 0.44 : 0;
+  const talk = pose.speaking
+    ? pose.expressiveMouth ? Math.pow(Math.abs(Math.sin(time*19+seed)),1.45)*.76 : .32+Math.abs(Math.sin(time*19+seed))*.44
+    : 0;
   const mouthOpen = pose.mouthOpen ?? talk;
   const face = faces[pose.face ?? 'neutral'];
   const inShorts = look.style === 'dimas' || look.style === 'fikri';
@@ -226,7 +233,7 @@ export const BazaarPerson = ({look, pose, faces, time, seed = 0, background = fa
     };
   };
   return (
-    <group position={pose.at} rotation={[0, pose.yaw, 0]} scale={pose.scale ?? 1}>
+    <group position={[pose.at[0],pose.at[1]+(holding?0:pose.reactionLift??0),pose.at[2]]} rotation={[0, pose.yaw, 0]} scale={pose.scale ?? 1}>
       <group position={[holding ? 0 : step * 0.018, (holding ? 0 : Math.abs(step) * 0.037) + sway - seated, 0]}
         rotation={[holding ? 0 : (pose.lean ?? 0), 0, holding ? 0 : sway * 0.85 + step * 0.029]}>
         <Outfit look={look} />
@@ -243,7 +250,7 @@ export const BazaarPerson = ({look, pose, faces, time, seed = 0, background = fa
           <mesh position={[0, -0.226 + mouthOpen * 0.033, 0.369]}
             scale={[1 - mouthOpen * 0.13, mouthOpen ? 0.57 + mouthOpen : 1, 1]}>
             <planeGeometry args={[0.73, 0.285]} />
-            <meshBasicMaterial map={mouthOpen ? faces.surprised.mouth : face.mouth} transparent depthWrite={false} toneMapped={false} />
+            <meshBasicMaterial map={pose.expressiveMouth ? (mouthOpen>.18 ? face.talkMouth??face.mouth : face.mouth) : mouthOpen ? faces.surprised.mouth : face.mouth} transparent depthWrite={false} toneMapped={false} />
           </mesh>
           <Hair look={look} />
         </group>

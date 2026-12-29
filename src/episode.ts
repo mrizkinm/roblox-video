@@ -57,12 +57,14 @@ export type EditBeat = {
 
 export type Episode = {
   episodeId: string;
+  performance?: 'expressive-v2';
   story?: 'battery-delivery' | 'bazaar-orders' | 'bag-mixup' | 'egg-market' | 'wrong-door';
   fps: number;
   durationInSeconds: number;
   audio?: {vo?: AudioCue[]; bgm?: AudioCue[]; sfx?: AudioCue[]};
   editBeats?: EditBeat[];
   narration?: NarrationBeat[];
+  captions?: {start:number;end:number;text:string}[];
   shots: Shot[];
   expressions: {at: number; face: Face}[];
   subtitles: {start: number; end: number; text: string; accent?: string; speaker?: string}[];

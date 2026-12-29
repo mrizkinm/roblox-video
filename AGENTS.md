@@ -4,7 +4,7 @@ Panduan ini berlaku untuk seluruh proyek. Ikuti arahan terbaru pengguna jika kep
 
 ## Arah serial dan karakter
 
-- Buat komedi tentang kehidupan sehari-hari di Indonesia, dengan Dimas sebagai tokoh utama tetap.
+- Buat komedi atau drama emosional tentang kehidupan sehari-hari di Indonesia, dengan Dimas sebagai tokoh utama tetap.
 - Seluruh pemeran adalah manusia. Gunakan situasi yang akrab seperti bazar RT, titip belanja, grup WhatsApp warga, paket, dan antrean.
 - Pertahankan desain yang disepakati. Dimas anak laki-laki berambut pendek dengan poni menyamping, jaket ungu muda, sepatu putih, dan spidol di saku. Fikri adalah kakaknya, memakai kaus hijau mint dan celemek dengan pin es stik. Bu Rini memakai kemeja koral dan membawa HP bertali pergelangan serta tas kain.
 - Pak Dedi, Bu Tati, anak-anak, dan warga menjadi pemeran pendukung sesuai kebutuhan cerita.
@@ -15,7 +15,7 @@ Panduan ini berlaku untuk seluruh proyek. Ikuti arahan terbaru pengguna jika kep
 - Tunjukkan tujuan tokoh, penyebab masalah, akibatnya, usaha memperbaiki, dan penyelesaian. Konflik perlu memengaruhi kepentingan tokoh.
 - Bangun humor dari tindakan, salah paham yang masuk akal, dan reaksi. Hubungkan lelucon penutup dengan petunjuk atau kejadian sebelumnya.
 - Beri waktu untuk membaca petunjuk dan melihat reaksi. Pangkas jeda kosong dan perjalanan yang tidak menambah informasi.
-- Sesuaikan durasi dengan cerita. Episode aktif berdurasi 72 detik dengan 17 shot.
+- Sesuaikan durasi dengan cerita; jangan memaksakan jumlah shot atau tempo VO. Untuk drama, ikuti aturan terbaru di `docs/DRAMA_PRODUCTION_RULES.md`.
 - Saat diminta mengembangkan cerita, kerjakan storyboard. Saat diminta membuat preview, implementasikan storyboard yang disepakati di Remotion.
 - Sinkronkan storyboard, konfigurasi episode, dan README ketika implementasi mengubah cerita atau durasi.
 
@@ -43,7 +43,7 @@ Panduan ini berlaku untuk seluruh proyek. Ikuti arahan terbaru pengguna jika kep
 ## Workflow dan verifikasi
 
 - Komposisi utama adalah `RobloxShortsEpisode`, berukuran 1080 × 1920 pada 30 fps. Episode default berasal dari `src/episodes/ep01.json`.
-- Pertahankan identitas teknis komposisi agar perintah dan pemanggil yang ada terus bekerja.
+- Pertahankan identitas teknis komposisi agar perintah dan pemanggil yang ada terus bekerja. Setiap cerita baru menggunakan composition terpisah dalam project yang sama; pertahankan draft lama.
 - Jalankan `npm.cmd start` untuk preview di PowerShell. Port dapat dipilih dengan `npm.cmd start -- --port=3128 --no-open`.
 - Preferensi pengguna saat ini adalah preview Remotion. Ekspor MP4 dilakukan ketika diminta.
 - Jalankan `npm.cmd run typecheck` dan `git diff --check` setelah mengubah kode.

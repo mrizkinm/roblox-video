@@ -1,0 +1,40 @@
+{
+  "id": "shoe",
+  "speaker": "Dimas",
+  "text": "Pagi itu, sepatu futsalku hampir jebol.",
+  "src": "audio/brother-drama-vo/02_shoe.mp3",
+  "words": [
+    {
+      "text": "Pagi",
+      "start": 0.10025,
+      "end": 0.365416
+    },
+    {
+      "text": "itu",
+      "start": 0.365416,
+      "end": 0.857832
+    },
+    {
+      "text": "sepatu",
+      "start": 1.135625,
+      "end": 1.50175
+    },
+    {
+      "text": "futsalku",
+      "start": 1.50175,
+      "end": 2.006791
+    },
+    {
+      "text": "hampir",
+      "start": 2.006833,
+      "end": 2.322458
+    },
+    {
+      "text": "jebol",
+      "start": 2.322458,
+      "end": 2.877999
+    }
+  ],
+  "rate": "-1%",
+  "pitch": "+8Hz"
+}

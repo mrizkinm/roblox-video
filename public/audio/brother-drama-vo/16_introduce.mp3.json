@@ -1,0 +1,45 @@
+{
+  "id": "introduce",
+  "speaker": "Dimas",
+  "text": "Raf, maaf. Kemarin aku bohong. Dia kakakku.",
+  "src": "audio/brother-drama-vo/introduce-continuity.mp3",
+  "rate": "-3%",
+  "pitch": "+8Hz",
+  "words": [
+    {
+      "text": "Raf",
+      "start": 0.1,
+      "end": 0.705666
+    },
+    {
+      "text": "maaf",
+      "start": 0.898958,
+      "end": 1.581958
+    },
+    {
+      "text": "Kemarin",
+      "start": 2.447291,
+      "end": 2.872541
+    },
+    {
+      "text": "aku",
+      "start": 2.872541,
+      "end": 3.078707
+    },
+    {
+      "text": "bohong",
+      "start": 3.07875,
+      "end": 3.671541
+    },
+    {
+      "text": "Dia",
+      "start": 4.534541,
+      "end": 4.882457
+    },
+    {
+      "text": "kakakku",
+      "start": 4.882458,
+      "end": 5.578333
+    }
+  ]
+}

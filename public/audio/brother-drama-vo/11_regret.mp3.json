@@ -1,0 +1,60 @@
+{
+  "id": "regret",
+  "speaker": "Dimas",
+  "text": "Padahal sepatunya sendiri juga sudah rusak. Aku malah malu mengakuinya.",
+  "src": "audio/brother-drama-vo/11_regret.mp3",
+  "words": [
+    {
+      "text": "Padahal",
+      "start": 0.103083,
+      "end": 0.594666
+    },
+    {
+      "text": "sepatunya",
+      "start": 0.594666,
+      "end": 1.114332
+    },
+    {
+      "text": "sendiri",
+      "start": 1.114333,
+      "end": 1.549708
+    },
+    {
+      "text": "juga",
+      "start": 1.549708,
+      "end": 1.802499
+    },
+    {
+      "text": "sudah",
+      "start": 1.802541,
+      "end": 2.069374
+    },
+    {
+      "text": "rusak",
+      "start": 2.069375,
+      "end": 2.65925
+    },
+    {
+      "text": "Aku",
+      "start": 3.603375,
+      "end": 3.940458
+    },
+    {
+      "text": "malah",
+      "start": 3.940458,
+      "end": 4.193249
+    },
+    {
+      "text": "malu",
+      "start": 4.19325,
+      "end": 4.432
+    },
+    {
+      "text": "mengakuinya",
+      "start": 4.432041,
+      "end": 5.316874
+    }
+  ],
+  "rate": "-11%",
+  "pitch": "+1Hz"
+}

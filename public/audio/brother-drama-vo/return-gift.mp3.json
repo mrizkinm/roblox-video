@@ -1,0 +1,85 @@
+{
+  "id": "return-gift",
+  "speaker": "Fikri",
+  "text": "Dua ribu. Oh iya, titip satu buat Dimas, ya. Dia adik Kakak, paling suka stroberi.",
+  "src": "audio/brother-drama-vo/return-gift-natural.mp3",
+  "rate": "-3%",
+  "pitch": "-17Hz",
+  "words": [
+    {
+      "text": "Dua",
+      "start": 0.1,
+      "end": 0.4375
+    },
+    {
+      "text": "ribu",
+      "start": 0.4375,
+      "end": 0.95
+    },
+    {
+      "text": "Oh",
+      "start": 1.7875,
+      "end": 1.9875
+    },
+    {
+      "text": "iya",
+      "start": 1.9875,
+      "end": 2.4625
+    },
+    {
+      "text": "titip",
+      "start": 2.7375,
+      "end": 3.025
+    },
+    {
+      "text": "satu",
+      "start": 3.025,
+      "end": 3.275
+    },
+    {
+      "text": "buat",
+      "start": 3.275,
+      "end": 3.45
+    },
+    {
+      "text": "Dimas",
+      "start": 3.45,
+      "end": 3.95
+    },
+    {
+      "text": "ya",
+      "start": 4.125,
+      "end": 4.55
+    },
+    {
+      "text": "Dia",
+      "start": 5.3875,
+      "end": 5.625
+    },
+    {
+      "text": "adik",
+      "start": 5.625,
+      "end": 5.8125
+    },
+    {
+      "text": "Kakak",
+      "start": 5.8125,
+      "end": 6.3125
+    },
+    {
+      "text": "paling",
+      "start": 6.5375,
+      "end": 6.775
+    },
+    {
+      "text": "suka",
+      "start": 6.775,
+      "end": 7.0
+    },
+    {
+      "text": "stroberi",
+      "start": 7.0,
+      "end": 7.675
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ignored-ice",
+  "speaker": "Dimas",
+  "text": "Kakak masih nyodorin es favoritku. Aku malah pergi.",
+  "src": "audio/brother-drama-vo/08_ignored-ice.mp3",
+  "words": [
+    {
+      "text": "Kakak",
+      "start": 0.1005,
+      "end": 0.406625
+    },
+    {
+      "text": "masih",
+      "start": 0.406625,
+      "end": 0.648958
+    },
+    {
+      "text": "nyodorin",
+      "start": 0.649,
+      "end": 1.018875
+    },
+    {
+      "text": "es",
+      "start": 1.018875,
+      "end": 1.197458
+    },
+    {
+      "text": "favoritku",
+      "start": 1.197458,
+      "end": 1.924499
+    },
+    {
+      "text": "Aku",
+      "start": 2.779583,
+      "end": 3.098458
+    },
+    {
+      "text": "malah",
+      "start": 3.098458,
+      "end": 3.328041
+    },
+    {
+      "text": "pergi",
+      "start": 3.328041,
+      "end": 3.876499
+    }
+  ],
+  "rate": "-2%",
+  "pitch": "+3Hz"
+}

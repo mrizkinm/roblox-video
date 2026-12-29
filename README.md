@@ -14,11 +14,21 @@ Dialog tampil sebagai subtitle dengan nama pembicara dan efek suara. Rekaman dia
 
 Cerita, timing, dan arahan ekspresi tersedia di [STORYBOARD-03.md](STORYBOARD-03.md). Aturan kreatif, animasi, kamera, dan workflow tersedia di [AGENTS.md](AGENTS.md).
 
-## Preview Pintu Dimas Salah Tujuan!
+## Preview Pintu Dimas Salah Tujuan! — V2 (pacing & ekspresi)
 
-Pilih komposisi **PintuDimasSalahTujuan** di Studio untuk membuka adaptasi [STORYBOARD-04.md](STORYBOARD-04.md). Preview berdurasi **74,5 detik**, terdiri dari **16 shot**, pada 1080 × 1920 dan 30 fps. Timing kamera, subtitle, VO, dan efek suara ada di `src/episodes/pintu-dimas.json`.
+Pilih komposisi **PintuDimasSalahTujuan** di Remotion Studio untuk versi terbaru [STORYBOARD-04.md](STORYBOARD-04.md). Preview **64,43 detik (1.933 frame), 16 shot utama**, 1080 × 1920 pada 30 fps. Terdapat tambahan insert kamera reaksi di beberapa shot. Versi lama 74,5 detik tersedia sebagai **PintuDimasOriginal** untuk pembanding visual, bukan untuk ekspor karena pemetaan VO lama tidak sesuai isi beberapa rekaman.
 
-Field `narration` berisi rentang waktu, teks narasi Dimas, fase cerita, arahan pembacaan, dan ekspresi tokoh. Dimas membuka dengan “Bayangin kalau pintu kamarmu…” lalu beralih ke pengalamannya dengan “aku”. Studio memutar 18 rekaman ElevenLabs dari `public/audio/pintu-dimas-vo/` sesuai urutan waktu di `audio.vo`. Klip `11.mp3` sampai `18.mp3` mengisi bagian cerita di antara klip awal. Area subtitle menampilkan narasi sesuai rentang setiap klip. Cue dialog adegan memandu animasi karakter.
+Konfigurasi terbaru: `src/episodes/pintu-dimas-paced.json`. Semua 18 VO ElevenLabs asli dipertahankan; pemetaan file 04–10 dikoreksi berdasarkan transkripsi lokal. Salinan WAV pitch-preserving berada di `public/audio/pintu-dimas-vo-paced/` (tempo 1,045–1,12x, jeda dipadatkan). Subtitle 44 frasa pendek mengikuti timing transkripsi, terpisah dari cue ekspresi narasi. Perbedaan emosi di wajah, gesture tangan bebas, anggukan, dan kamera reaksi diperjelas; gerakan mulut karakter dialog mempertahankan bentuk emosi, bukan lip-sync fonem. SFX awal tetap. BGM aktif untuk review: Soft Minimal, harmoni electric piano lembut, bass yang jarang, dan tekstur perkusi tipis tanpa kick/snare atau melodi dominan. Track: public/audio/pintu-dimas-bgm-minimal.wav, volume 0,25; generator scripts/generate-pintu-dimas-bgm-alternatives.mjs minimal. Musik disusun orisinal menggunakan instrumen GM lokal. Playful Acoustic, Funky Cartoon, Sneaky Snitch, dan BGM sintetis lama disimpan sebagai alternatif tidak aktif. Belum ekspor final.
+
+Framing kamera V2 menggunakan medium close-up yang lebih longgar pada reaksi biasa, dengan ruang untuk rambut, bahu, tangan dan properti. Angle Bu Rini dan shot jendela diberi ruang tambahan; close-up akhir tetap sedikit lebih rapat untuk plot twist. Timing shot, VO, SFX, dan caption tidak berubah.
+
+Caption narator V2 rata tengah pada canvas 1080 x 1920: margin bawah 21,9% (~420 px), kiri dan kanan sama 18,5% (~200 px), ukuran teks 52 px dengan kotak mengikuti lebar teks. Posisi ini lebih rendah sesuai review pengguna dan tetap memberi ruang UI; bukan jaminan terhadap semua overlay Shorts, Reels, atau TikTok, terutama Reels ads. Komposisi pembanding tetap memakai posisi sebelumnya.
+
+Script `scripts/retime-pintu-dimas.mjs` dapat membangkitkan salinan pacing dengan argumen path FFmpeg dan FFprobe, lalu `scripts/caption-pintu-dimas.mjs` menerima folder JSON transkripsi token untuk menyimpan subtitle. Gunakan hasil yang sekarang untuk preview. Jangan jalankan ulang pembangkitan tanpa mempertimbangkan penyesuaian timeline manual di kemudian hari.
+
+## Preview drama - Aku Pura-Pura Nggak Kenal Kakakku
+
+Composition **AkuPuraPuraNggakKenalKakakku** berdurasi 72 detik (2.160 frame), 18 shot pada 1080 x 1920 / 30 fps. Storyboard: [STORYBOARD-05.md](STORYBOARD-05.md). Implementasi khusus di `src/videos/BrotherDrama/` (Timing, Set, Story, Composition). Preview visual memiliki caption berdasarkan naskah sementara; belum ada VO atau BGM final. Composition PintuDimasSalahTujuan tetap sebagai draft terpisah.
 
 ## Menjalankan preview
 
@@ -96,3 +106,13 @@ npm.cmd run render
 ```
 
 Perintah ini mengekspor komposisi default dengan props dari `src/episodes/ep01.json` ke `out/ep01.mp4`.
+
+
+## Drama Aku Pura-Pura Nggak Kenal Kakakku
+
+Composition AkuPuraPuraNggakKenalKakakku menggunakan aktor dan koreografi terpisah pada src/videos/BrotherDrama. Motion.ts mengatur putaran badan sebelum berjalan, arah langkah mengikuti lintasan, dan gestur berdasarkan emosi. Actor.tsx mempertahankan desain karakter dengan ayunan lengan berlawanan dengan langkah serta gerakan tubuh dan kepala. VO draft dan word boundary sudah tersedia; gerak mulut mengikuti waktu kata (bukan lip-sync fonem). Pace v8: 93,73 detik, 21 shot, tempo natural dengan jeda emosional. Draft Pintu Dimas tidak berubah.
+
+## Storyboard drama berikutnya
+
+- [Aku Benci Dibangunkan Ayah Setiap Pagi](STORYBOARD-06.md) - composition `AkuBenciDibangunkanAyahSetiapPagi`, 22 shot, 104 detik (3.120 frame), revisi v5 payoff alarm pagi berikutnya; v4 callback Iya, Yah dan kursi kosong; v3 jalur kasur dan gerak lebih luwes; v2 (jalur pintu, plafon, teras, batuk, pneumonia, pesan akhir). Preview visual, caption, BGM dan foley tersedia; belum VO final.
+- [Aturan produksi drama dan komedi](docs/DRAMA_PRODUCTION_RULES.md) - acuan pace, motion, ekspresi, kontinuitas, caption, audio, dan workflow.

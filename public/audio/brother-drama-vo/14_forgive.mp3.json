@@ -1,0 +1,35 @@
+{
+  "id": "forgive",
+  "speaker": "Fikri",
+  "text": "Udah, Dim. Sini, bantu Kakak.",
+  "src": "audio/brother-drama-vo/14_forgive.mp3",
+  "words": [
+    {
+      "text": "Udah",
+      "start": 0.1,
+      "end": 0.877791
+    },
+    {
+      "text": "Dim",
+      "start": 1.127791,
+      "end": 1.724999
+    },
+    {
+      "text": "Sini",
+      "start": 2.663875,
+      "end": 3.358333
+    },
+    {
+      "text": "bantu",
+      "start": 3.65,
+      "end": 4.066666
+    },
+    {
+      "text": "Kakak",
+      "start": 4.066666,
+      "end": 4.636124
+    }
+  ],
+  "rate": "-10%",
+  "pitch": "-17Hz"
+}

@@ -1,0 +1,1054 @@
+{
+  "episodeId": "pintu-dimas-paced",
+  "story": "wrong-door",
+  "fps": 30,
+  "durationInSeconds": 64.43333333333334,
+  "shots": [
+    {
+      "id": "stage-hook",
+      "start": 0,
+      "end": 3,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        0.35,
+        2.15,
+        5.7
+      ],
+      "to": [
+        0.28,
+        2.11,
+        5.47
+      ],
+      "lookAt": [
+        0.03,
+        1.48,
+        -0.52
+      ],
+      "fov": 39
+    },
+    {
+      "id": "stage-reverse",
+      "start": 3,
+      "end": 6.433333333333334,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        2.65,
+        2.36,
+        -3.89
+      ],
+      "to": [
+        2.46,
+        2.3,
+        -3.54
+      ],
+      "lookAt": [
+        0.28,
+        1.56,
+        -0.75
+      ],
+      "fov": 51
+    },
+    {
+      "id": "queue-photo",
+      "start": 6.433333333333334,
+      "end": 11.1,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        1.28,
+        2.57,
+        5.82
+      ],
+      "to": [
+        0.64,
+        2.34,
+        5.61
+      ],
+      "lookAt": [
+        0.05,
+        1.51,
+        -0.65
+      ],
+      "fov": 43
+    },
+    {
+      "id": "own-window",
+      "start": 11.1,
+      "end": 14.066666666666666,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        0.28,
+        2.11,
+        5.52
+      ],
+      "to": [
+        0.13,
+        2.03,
+        5.22
+      ],
+      "lookAt": [
+        0,
+        1.59,
+        -1.1
+      ],
+      "fov": 39
+    },
+    {
+      "id": "recording",
+      "start": 14.066666666666666,
+      "end": 17.466666666666665,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        1.8,
+        2.1,
+        -0.51
+      ],
+      "to": [
+        1.54,
+        2,
+        -0.79
+      ],
+      "lookAt": [
+        0.36,
+        1.56,
+        -2.95
+      ],
+      "fov": 46
+    },
+    {
+      "id": "listen-through-window",
+      "start": 17.466666666666665,
+      "end": 22.133333333333333,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        -0.07,
+        2.39,
+        5.23
+      ],
+      "to": [
+        -0.33,
+        2.32,
+        5.03
+      ],
+      "lookAt": [
+        -1.35,
+        1.59,
+        0.13
+      ],
+      "fov": 45
+    },
+    {
+      "id": "bench-reveal",
+      "start": 22.133333333333333,
+      "end": 26.333333333333332,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        0.76,
+        1.9,
+        4.62
+      ],
+      "to": [
+        0.43,
+        2.04,
+        5.16
+      ],
+      "lookAt": [
+        0.08,
+        1.47,
+        -0.95
+      ],
+      "fov": 41
+    },
+    {
+      "id": "text-fikri",
+      "start": 26.333333333333332,
+      "end": 30.066666666666666,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        2.24,
+        2.55,
+        3.85
+      ],
+      "to": [
+        2.05,
+        2.38,
+        3.71
+      ],
+      "lookAt": [
+        0.57,
+        1.54,
+        0.79
+      ],
+      "fov": 48
+    },
+    {
+      "id": "fikri-calls",
+      "start": 30.066666666666666,
+      "end": 33.266666666666666,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        1.36,
+        2.78,
+        3.87
+      ],
+      "to": [
+        0.81,
+        2.66,
+        3.81
+      ],
+      "lookAt": [
+        -0.24,
+        1.42,
+        -2.5
+      ],
+      "fov": 51
+    },
+    {
+      "id": "mic-interrupts",
+      "start": 33.266666666666666,
+      "end": 37.166666666666664,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        0.67,
+        1.73,
+        4.24
+      ],
+      "to": [
+        0.26,
+        2.09,
+        5.39
+      ],
+      "lookAt": [
+        0.12,
+        1.41,
+        -0.53
+      ],
+      "fov": 43
+    },
+    {
+      "id": "wait-for-mic",
+      "start": 37.166666666666664,
+      "end": 41.4,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        2.42,
+        2.34,
+        3.6
+      ],
+      "to": [
+        2.27,
+        2.27,
+        3.5
+      ],
+      "lookAt": [
+        0.59,
+        1.54,
+        0.7
+      ],
+      "fov": 49
+    },
+    {
+      "id": "mic-quiet",
+      "start": 41.4,
+      "end": 45.86666666666667,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        -1.5,
+        2.56,
+        3.18
+      ],
+      "to": [
+        -0.78,
+        2.46,
+        3.46
+      ],
+      "lookAt": [
+        -0.23,
+        1.38,
+        -2.67
+      ],
+      "fov": 54
+    },
+    {
+      "id": "key-handoff",
+      "start": 45.86666666666667,
+      "end": 51.8,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        -1.29,
+        2.24,
+        5.15
+      ],
+      "to": [
+        -1.58,
+        2.08,
+        4.94
+      ],
+      "lookAt": [
+        0.16,
+        1.41,
+        -0.51
+      ],
+      "fov": 43
+    },
+    {
+      "id": "ice-served",
+      "start": 51.8,
+      "end": 54.86666666666667,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        -1.63,
+        2.25,
+        1.89
+      ],
+      "to": [
+        -1.32,
+        2.03,
+        1.68
+      ],
+      "lookAt": [
+        -0.17,
+        1.21,
+        -2.27
+      ],
+      "fov": 55
+    },
+    {
+      "id": "last-message",
+      "start": 54.86666666666667,
+      "end": 60.9,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        1.03,
+        2.61,
+        5.52
+      ],
+      "to": [
+        0.43,
+        2.34,
+        5.29
+      ],
+      "lookAt": [
+        0.22,
+        1.58,
+        -0.47
+      ],
+      "fov": 43
+    },
+    {
+      "id": "toothbrush-mic",
+      "start": 60.9,
+      "end": 64.43333333333334,
+      "zone": "street_mart",
+      "activeProps": [],
+      "actor": null,
+      "from": [
+        0.3,
+        2.13,
+        5.55
+      ],
+      "to": [
+        0.1,
+        2.09,
+        5.29
+      ],
+      "lookAt": [
+        0.03,
+        1.5,
+        -0.52
+      ],
+      "fov": 39
+    }
+  ],
+  "expressions": [
+    {
+      "at": 50.3,
+      "face": "happy"
+    },
+    {
+      "at": 53.06666666666667,
+      "face": "calm"
+    },
+    {
+      "at": 64.03333333333333,
+      "face": "panic"
+    }
+  ],
+  "subtitles": [
+    {
+      "start": 11.566666666666666,
+      "end": 13.8,
+      "speaker": "Dimas",
+      "text": "Ituâ€¦ jendela kamarku?"
+    },
+    {
+      "start": 14.433333333333334,
+      "end": 17,
+      "speaker": "Rekaman Pak Dedi",
+      "text": "Dimas, kunci lapakâ€¦"
+    },
+    {
+      "start": 30.6,
+      "end": 31.566666666666666,
+      "speaker": "Fikri",
+      "text": "Dimas!"
+    },
+    {
+      "start": 33.333333333333336,
+      "end": 34.13333333333333,
+      "speaker": "Pak Dedi",
+      "text": "Dimas, yang di lapak nunggu!"
+    },
+    {
+      "start": 44.333333333333336,
+      "end": 45.53333333333333,
+      "speaker": "Fikri",
+      "text": "Dimas!"
+    },
+    {
+      "start": 50.53333333333333,
+      "end": 51.7,
+      "speaker": "Dimas",
+      "text": "Nah, dapet!"
+    },
+    {
+      "start": 53.5,
+      "end": 54.7,
+      "speaker": "Anak",
+      "text": "Aku yang stroberi!"
+    },
+    {
+      "start": 59.36666666666667,
+      "end": 60.766666666666666,
+      "speaker": "Pak Dedi",
+      "text": "Pesan dariâ€¦ Dimas."
+    },
+    {
+      "start": 62.4,
+      "end": 63.833333333333336,
+      "speaker": "Dimas",
+      "text": "Pakâ€¦ saya mau sikat gigi."
+    },
+    {
+      "start": 63.9,
+      "end": 64.4,
+      "speaker": "Suara dari luar frame",
+      "text": "Dimas!"
+    }
+  ],
+  "audio": {
+    "sfx": [
+      {
+        "src": "audio/edit-hit.wav",
+        "start": 0.03333333333333333,
+        "volume": 0.14
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 0.36666666666666664,
+        "volume": 0.17
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 5.433333333333334,
+        "volume": 0.17
+      },
+      {
+        "src": "audio/chime.wav",
+        "start": 6.6,
+        "volume": 0.35
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 11.466666666666667,
+        "volume": 0.12
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 18.366666666666667,
+        "volume": 0.12
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 23.133333333333333,
+        "volume": 0.12
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 27.466666666666665,
+        "volume": 0.13
+      },
+      {
+        "src": "audio/chime.wav",
+        "start": 29.5,
+        "volume": 0.2
+      },
+      {
+        "src": "audio/edit-hit.wav",
+        "start": 32.5,
+        "volume": 0.09
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 34.266666666666666,
+        "volume": 0.17
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 38.233333333333334,
+        "volume": 0.12
+      },
+      {
+        "src": "audio/edit-hit.wav",
+        "start": 43.733333333333334,
+        "volume": 0.08
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 47.96666666666667,
+        "volume": 0.13
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 50.766666666666666,
+        "volume": 0.18
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 52.3,
+        "volume": 0.22
+      },
+      {
+        "src": "audio/chime.wav",
+        "start": 57.03333333333333,
+        "volume": 0.29
+      },
+      {
+        "src": "audio/edit-swish.wav",
+        "start": 61.733333333333334,
+        "volume": 0.14
+      },
+      {
+        "src": "audio/egg-tap.wav",
+        "start": 64.36666666666666,
+        "volume": 0.16
+      }
+    ],
+    "vo": [
+      {
+        "src": "audio/pintu-dimas-vo-paced/01.wav",
+        "start": 0.23333333333333334,
+        "end": 6.166666666666667,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/02.wav",
+        "start": 6.533333333333333,
+        "end": 11.033333333333333,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/11.wav",
+        "start": 11.4,
+        "end": 14.066666666666666,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/12.wav",
+        "start": 14.433333333333334,
+        "end": 17.3,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/03.wav",
+        "start": 17.666666666666668,
+        "end": 22.033333333333335,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/04.wav",
+        "start": 22.4,
+        "end": 26.066666666666666,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/05.wav",
+        "start": 26.433333333333334,
+        "end": 29.933333333333334,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/13.wav",
+        "start": 30.3,
+        "end": 34.1,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/06.wav",
+        "start": 34.166666666666664,
+        "end": 36.96666666666667,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/07.wav",
+        "start": 37.333333333333336,
+        "end": 41.266666666666666,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/08.wav",
+        "start": 41.53333333333333,
+        "end": 44.2,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/14.wav",
+        "start": 44.333333333333336,
+        "end": 46.1,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/09.wav",
+        "start": 46.2,
+        "end": 50.2,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/15.wav",
+        "start": 50.233333333333334,
+        "end": 51.8,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/16.wav",
+        "start": 52.333333333333336,
+        "end": 54.86666666666667,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/10.wav",
+        "start": 55.06666666666667,
+        "end": 58.6,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/17.wav",
+        "start": 58.666666666666664,
+        "end": 60.86666666666667,
+        "volume": 0.93
+      },
+      {
+        "src": "audio/pintu-dimas-vo-paced/18.wav",
+        "start": 61.1,
+        "end": 64.13333333333334,
+        "volume": 0.93
+      }
+    ],
+    "bgm": [
+      {
+        "src": "audio/pintu-dimas-bgm-minimal.wav",
+        "start": 0,
+        "end": 64.43333333333334,
+        "volume": 0.25
+      }
+    ]
+  },
+  "narration": [
+    {
+      "start": 0.23333333333333334,
+      "end": 6.166666666666667,
+      "phase": "hook",
+      "delivery": "antusias",
+      "face": "panic",
+      "text": "Bayangin kalau pintu kamarmu nyambung ke tempat terakhir namamu disebut. Aku ngalamin itu."
+    },
+    {
+      "start": 6.533333333333333,
+      "end": 11.033333333333333,
+      "phase": "escalation",
+      "delivery": "ironis",
+      "face": "smug",
+      "text": "Kunci es stik Fikri ada di sakuku. Gampang, tinggal buka pintu lagi."
+    },
+    {
+      "start": 11.466666666666667,
+      "end": 13.833333333333334,
+      "phase": "escalation",
+      "delivery": "tegang",
+      "face": "panic",
+      "text": "Loh, aku lihat jendela kamarku sendiri!"
+    },
+    {
+      "start": 14.466666666666667,
+      "end": 17.233333333333334,
+      "phase": "escalation",
+      "delivery": "tegang",
+      "face": "sad",
+      "text": "Di HP Bu Rini, Pak Dedi nyebut namaku."
+    },
+    {
+      "start": 17.666666666666668,
+      "end": 22.033333333333335,
+      "phase": "escalation",
+      "delivery": "tegang",
+      "face": "sad",
+      "text": "Aku malah sampai di teras sendiri. Terus HP Bu Rini bunyi lagi."
+    },
+    {
+      "start": 22.4,
+      "end": 26.066666666666666,
+      "phase": "reveal",
+      "delivery": "tegang",
+      "face": "panic",
+      "text": "Aku baru paham. Nama dari rekaman juga dihitung!"
+    },
+    {
+      "start": 26.433333333333334,
+      "end": 29.933333333333334,
+      "phase": "reveal",
+      "delivery": "antusias",
+      "face": "smug",
+      "text": "Kalau Fikri manggil dari lapak, aku bisa langsung antar kuncinya."
+    },
+    {
+      "start": 30.333333333333332,
+      "end": 34,
+      "phase": "reveal",
+      "delivery": "tegang",
+      "face": "panic",
+      "text": "Aku denger Fikri manggil. Eh, mikrofon Pak Dedi nyala lagi."
+    },
+    {
+      "start": 34.166666666666664,
+      "end": 36.96666666666667,
+      "phase": "reveal",
+      "delivery": "tegang",
+      "face": "angry",
+      "text": "Pak Dedi keduluan lagi! Aku balik ke panggung!"
+    },
+    {
+      "start": 37.333333333333336,
+      "end": 41.266666666666666,
+      "phase": "escalation",
+      "delivery": "tegang",
+      "face": "sad",
+      "text": "Aku cuma butuh mikrofonnya diam dua detik. Fikri, coba lagi."
+    },
+    {
+      "start": 41.53333333333333,
+      "end": 44.2,
+      "text": "Kali ini, aku tunggu sampai hening.",
+      "phase": "reveal",
+      "delivery": "tegang",
+      "face": "panic"
+    },
+    {
+      "start": 44.36666666666667,
+      "end": 46.03333333333333,
+      "phase": "reveal",
+      "delivery": "antusias",
+      "face": "calm",
+      "text": "Aku dipanggil Fikri lagi."
+    },
+    {
+      "start": 46.2,
+      "end": 50.2,
+      "phase": "resolution",
+      "delivery": "lembut",
+      "face": "calm",
+      "text": "Akhirnya aku lihat Fikri. Kuncinya sampai juga."
+    },
+    {
+      "start": 50.266666666666666,
+      "end": 51.63333333333333,
+      "phase": "resolution",
+      "delivery": "lembut",
+      "face": "happy",
+      "text": "Aku lepas kuncinya."
+    },
+    {
+      "start": 52.36666666666667,
+      "end": 54.8,
+      "phase": "resolution",
+      "delivery": "lembut",
+      "face": "happy",
+      "text": "Aku lihat anak minta es stroberi."
+    },
+    {
+      "start": 55.06666666666667,
+      "end": 58.6,
+      "phase": "twist",
+      "delivery": "ironis",
+      "face": "smug",
+      "text": "Aku kirim satu pesan. Tolong jangan sebut namaku."
+    },
+    {
+      "start": 58.733333333333334,
+      "end": 60.8,
+      "phase": "twist",
+      "delivery": "ironis",
+      "face": "panic",
+      "text": "Eh, namaku malah dibacain!"
+    },
+    {
+      "start": 61.13333333333333,
+      "end": 64,
+      "phase": "twist",
+      "delivery": "ironis",
+      "face": "calm",
+      "text": "Aku mau sikat gigi. Eh, siapa yang manggil?"
+    }
+  ],
+  "performance": "expressive-v2",
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 2.1666666666666665,
+      "text": "Bayangin kalau pintu kamarmu"
+    },
+    {
+      "start": 2.1666666666666665,
+      "end": 3.2333333333333334,
+      "text": "nyambung ke tempat terakhir"
+    },
+    {
+      "start": 3.2333333333333334,
+      "end": 4.733333333333333,
+      "text": "namamu disebut."
+    },
+    {
+      "start": 4.733333333333333,
+      "end": 6.166666666666667,
+      "text": "Aku ngalamin itu."
+    },
+    {
+      "start": 6.6,
+      "end": 7.766666666666667,
+      "text": "Kunci es stik Fikri"
+    },
+    {
+      "start": 7.766666666666667,
+      "end": 8.833333333333334,
+      "text": "ada di sakuku."
+    },
+    {
+      "start": 8.833333333333334,
+      "end": 11.033333333333333,
+      "text": "Gampang, tinggal buka pintu lagi."
+    },
+    {
+      "start": 11.466666666666667,
+      "end": 12.3,
+      "text": "Loh, aku lihat"
+    },
+    {
+      "start": 12.3,
+      "end": 13.833333333333334,
+      "text": "jendela kamarku sendiri!"
+    },
+    {
+      "start": 14.5,
+      "end": 15.833333333333334,
+      "text": "Di HP Bu Rini,"
+    },
+    {
+      "start": 15.833333333333334,
+      "end": 17.233333333333334,
+      "text": "Pak Dedi nyebut namaku."
+    },
+    {
+      "start": 17.7,
+      "end": 18.633333333333333,
+      "text": "Aku malah sampai"
+    },
+    {
+      "start": 18.633333333333333,
+      "end": 19.866666666666667,
+      "text": "di teras sendiri."
+    },
+    {
+      "start": 19.866666666666667,
+      "end": 20.933333333333334,
+      "text": "Terus HP Bu Rini"
+    },
+    {
+      "start": 20.933333333333334,
+      "end": 22.033333333333335,
+      "text": "bunyi lagi."
+    },
+    {
+      "start": 22.466666666666665,
+      "end": 23.833333333333332,
+      "text": "Aku baru paham."
+    },
+    {
+      "start": 23.833333333333332,
+      "end": 24.833333333333332,
+      "text": "Nama dari rekaman"
+    },
+    {
+      "start": 24.833333333333332,
+      "end": 26.066666666666666,
+      "text": "juga dihitung!"
+    },
+    {
+      "start": 26.5,
+      "end": 27.4,
+      "text": "Kalau Fikri manggil"
+    },
+    {
+      "start": 27.4,
+      "end": 28.233333333333334,
+      "text": "dari lapak,"
+    },
+    {
+      "start": 28.233333333333334,
+      "end": 28.933333333333334,
+      "text": "aku bisa langsung"
+    },
+    {
+      "start": 28.933333333333334,
+      "end": 29.933333333333334,
+      "text": "antar kuncinya."
+    },
+    {
+      "start": 30.366666666666667,
+      "end": 32.03333333333333,
+      "text": "Aku denger Fikri manggil."
+    },
+    {
+      "start": 32.03333333333333,
+      "end": 33.2,
+      "text": "Eh, mikrofon Pak Dedi"
+    },
+    {
+      "start": 33.2,
+      "end": 34,
+      "text": "nyala lagi."
+    },
+    {
+      "start": 34.233333333333334,
+      "end": 35.8,
+      "text": "Pak Dedi keduluan lagi!"
+    },
+    {
+      "start": 35.8,
+      "end": 36.96666666666667,
+      "text": "Aku balik ke panggung!"
+    },
+    {
+      "start": 37.4,
+      "end": 38.1,
+      "text": "Aku cuma butuh"
+    },
+    {
+      "start": 38.1,
+      "end": 39.766666666666666,
+      "text": "mikrofonnya diam dua detik."
+    },
+    {
+      "start": 39.766666666666666,
+      "end": 41.266666666666666,
+      "text": "Fikri, coba lagi."
+    },
+    {
+      "start": 41.6,
+      "end": 42.13333333333333,
+      "text": "Kali ini,"
+    },
+    {
+      "start": 42.13333333333333,
+      "end": 44.2,
+      "text": "aku tunggu sampai hening."
+    },
+    {
+      "start": 44.4,
+      "end": 46.03333333333333,
+      "text": "Aku dipanggil Fikri lagi."
+    },
+    {
+      "start": 46.266666666666666,
+      "end": 48.266666666666666,
+      "text": "Akhirnya aku lihat Fikri."
+    },
+    {
+      "start": 48.266666666666666,
+      "end": 50.2,
+      "text": "Kuncinya sampai juga."
+    },
+    {
+      "start": 50.3,
+      "end": 51.63333333333333,
+      "text": "Aku lepas kuncinya."
+    },
+    {
+      "start": 52.4,
+      "end": 53.36666666666667,
+      "text": "Aku lihat anak"
+    },
+    {
+      "start": 53.36666666666667,
+      "end": 54.8,
+      "text": "minta es stroberi."
+    },
+    {
+      "start": 55.13333333333333,
+      "end": 56.666666666666664,
+      "text": "Aku kirim satu pesan."
+    },
+    {
+      "start": 56.666666666666664,
+      "end": 58.6,
+      "text": "Tolong jangan sebut namaku."
+    },
+    {
+      "start": 58.733333333333334,
+      "end": 59.53333333333333,
+      "text": "Eh, namaku"
+    },
+    {
+      "start": 59.53333333333333,
+      "end": 60.8,
+      "text": "malah dibacain!"
+    },
+    {
+      "start": 61.13333333333333,
+      "end": 62.63333333333333,
+      "text": "Aku mau sikat gigi."
+    },
+    {
+      "start": 62.63333333333333,
+      "end": 64,
+      "text": "Eh, siapa yang manggil?"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "envelope",
+  "speaker": "Dimas",
+  "text": "Di amplop itu ada tulisan: Sepatu futsal Dimas.",
+  "src": "audio/brother-drama-vo/10_envelope.mp3",
+  "rate": "-5%",
+  "pitch": "+4Hz",
+  "words": [
+    {
+      "text": "Di",
+      "start": 0.101333,
+      "end": 0.272374
+    },
+    {
+      "text": "amplop",
+      "start": 0.272375,
+      "end": 0.561833
+    },
+    {
+      "text": "itu",
+      "start": 0.561833,
+      "end": 0.824999
+    },
+    {
+      "text": "ada",
+      "start": 0.825,
+      "end": 0.996041
+    },
+    {
+      "text": "tulisan",
+      "start": 0.996041,
+      "end": 1.653916
+    },
+    {
+      "text": "Sepatu",
+      "start": 1.93025,
+      "end": 2.338125
+    },
+    {
+      "text": "futsal",
+      "start": 2.338166,
+      "end": 2.719749
+    },
+    {
+      "text": "Dimas",
+      "start": 2.71975,
+      "end": 3.298708
+    }
+  ]
+}

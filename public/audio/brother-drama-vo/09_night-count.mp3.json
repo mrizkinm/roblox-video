@@ -1,0 +1,45 @@
+{
+  "id": "night-count",
+  "speaker": "Dimas",
+  "text": "Malamnya, aku lihat Kakak menghitung uang receh.",
+  "src": "audio/brother-drama-vo/09_night-count.mp3",
+  "words": [
+    {
+      "text": "Malamnya",
+      "start": 0.100791,
+      "end": 0.848207
+    },
+    {
+      "text": "aku",
+      "start": 1.131708,
+      "end": 1.363666
+    },
+    {
+      "text": "lihat",
+      "start": 1.363666,
+      "end": 1.608499
+    },
+    {
+      "text": "Kakak",
+      "start": 1.6085,
+      "end": 1.840458
+    },
+    {
+      "text": "menghitung",
+      "start": 1.840458,
+      "end": 2.214166
+    },
+    {
+      "text": "uang",
+      "start": 2.214166,
+      "end": 2.381707
+    },
+    {
+      "text": "receh",
+      "start": 2.381708,
+      "end": 2.935833
+    }
+  ],
+  "rate": "-3%",
+  "pitch": "+6Hz"
+}

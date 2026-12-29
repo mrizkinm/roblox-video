@@ -1,0 +1,35 @@
+{
+  "id": "promise",
+  "speaker": "Fikri",
+  "text": "Tenang, Dim. Kakak usahain penggantinya.",
+  "src": "audio/brother-drama-vo/03_promise.mp3",
+  "words": [
+    {
+      "text": "Tenang",
+      "start": 0.1,
+      "end": 0.725
+    },
+    {
+      "text": "Dim",
+      "start": 0.983166,
+      "end": 1.567416
+    },
+    {
+      "text": "Kakak",
+      "start": 2.48425,
+      "end": 2.810333
+    },
+    {
+      "text": "usahain",
+      "start": 2.810333,
+      "end": 3.340208
+    },
+    {
+      "text": "penggantinya",
+      "start": 3.340208,
+      "end": 4.209791
+    }
+  ],
+  "rate": "-8%",
+  "pitch": "-17Hz"
+}
