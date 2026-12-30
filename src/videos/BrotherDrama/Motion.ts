@@ -5,11 +5,18 @@ import type {Vec3,Face} from '../../episode';
 import type {PersonPose} from '../../components/BazaarPeople';
 
 export type DramaPose=PersonPose & {
+  benchSeated?: boolean;
+  seatAmount?: number;
   contactLocked?:boolean;
   speechAmount?:number;
   blinkOverride?:number;
   mouthFace?:Face;
   tear?:number;
+  footPlant?:Record<'left'|'right',{x:number;z:number;y:number;pitch:number;yaw?:number}>;
+  weightShift?:number;
+  bodyRoll?:number;
+  headLead?:number;
+  walkBeat?:number;
 };
 export const turn=(a:number,b:number,t:number)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*ease(t);
 export const ramp=(p:number,a:number,b:number)=>ease((p-a)/Math.max(.0001,b-a));

@@ -17,7 +17,8 @@ const Segment = ({from, to, width, color}: {from: Vec3; to: Vec3; width: number;
   );
 };
 
-const Arm = ({side, look, pose, sweep, sway}: {
+const Arm = ({side, look, pose, sweep, sway, wrist}: {
+  wrist?: React.ReactNode;
   side: number; look: Look; pose?: Hand; sweep: number; sway: number;
 }) => {
   const target: Vec3 = pose?.at ?? [side * (0.47 + sway), 1.19 + Math.abs(sweep) * 0.09, 0.045 + sweep * side];
@@ -26,6 +27,7 @@ const Arm = ({side, look, pose, sweep, sway}: {
     <>
       <Segment from={shoulder} to={elbow} width={0.245} color={look.top} />
       <Segment from={elbow} to={hand} width={0.177} color={look.skin} />
+      {wrist&&<group position={new Vector3(...hand).lerp(new Vector3(...elbow),.36)}>{wrist}</group>}
       <group position={hand} rotation={[pose?.point ? -0.03 : -0.13, 0, side * -0.11]}>
         <Box size={[0.178, 0.191, 0.172]} color={look.skin} radius={0.047} />
         {pose?.point && <Box size={[0.064, 0.164, 0.072]} position={[-side * 0.038, 0.14, 0.028]}
@@ -36,8 +38,16 @@ const Arm = ({side, look, pose, sweep, sway}: {
   );
 };
 
-const Hair = ({look}: {look: Look}) => {
+const Hair = ({look,longHair=false}: {look: Look;longHair?:boolean}) => {
   const {style, hair, trim} = look;
+  if(longHair)return <>
+    <Box size={[.91,.42,.76]} position={[0,.25,-.045]} color={hair} radius={.16} castShadow/>
+    <Box size={[.86,.65,.26]} position={[0,-.12,-.32]} color={hair} radius={.12}/>
+    <Box size={[.63,.19,.16]} position={[-.06,.31,.35]} rotation={[0,-.05,.21]} color={hair} radius={.065}/>
+    <Box size={[.18,.27,.17]} position={[.36,.15,.28]} rotation={[0,.1,-.12]} color={hair} radius={.06}/>
+    <Box size={[.29,.18,.27]} position={[0,-.11,-.46]} color="#b98db6" radius={.07}/>
+    <Box size={[.36,.51,.31]} position={[0,-.38,-.51]} rotation={[.10,0,0]} color={hair} radius={.14}/>
+  </>;
   if (style === 'hijab') return (
     <>
       <Box size={[0.93, 0.92, 0.69]} position={[0, -0.06, -0.13]} color={hair} radius={0.2} />
@@ -109,17 +119,18 @@ const Outfit = ({look,schoolUniform}: {look: Look; schoolUniform: boolean}) => (
   </>
 );
 
-export const DramaPerson = ({look, pose, faces, time, seed = 0, background = false, schoolUniform = false}: {
-  look: Look; pose: DramaPose; faces: ReturnType<typeof createBazaarFaces>; time: number; seed?: number; background?: boolean; schoolUniform?: boolean;
+export const DramaPerson = ({look, pose, faces, time, seed = 0, background = false, schoolUniform = false, longHair=false, accessories}: {
+  accessories?: {head?:React.ReactNode; chest?:React.ReactNode; wrist?:React.ReactNode};
+  look: Look; pose: DramaPose; faces: ReturnType<typeof createBazaarFaces>; time: number; seed?: number; background?: boolean; schoolUniform?: boolean;longHair?:boolean;
 }) => {
-  const step = pose.gait ? Math.sin(pose.gait.distance * Math.PI * 2 / 1.0) * pose.gait.weight : pose.walk ?? 0;
+  const step = pose.walkBeat??(pose.gait ? Math.sin(pose.gait.distance * Math.PI * 2 / 1.0) * pose.gait.weight : pose.walk ?? 0);
   // A grip is solved in world space. Keep the shoulder frame still while holding
   // so breathing and torso sway cannot pull the hand away from the handle.
   const holding = Boolean(pose.contactLocked);
   const sway = holding ? 0 : Math.sin(time * 2.1 + seed) * 0.012;
   const breath = holding ? 0 : Math.sin(time*2.4+seed)*.012;
   const speakLean = (pose.speechAmount??0)*.018;
-  const seated = pose.seated ? 0.33 : 0;
+  const seated = pose.benchSeated ? .10 : 0.33 * (pose.seatAmount ?? (pose.seated ? 1 : 0));
   const blinkAge = (time + seed * 0.83) % (3.74 + seed * 0.11);
   const eyes = pose.blinkOverride ?? (blinkAge < 0.11 ? 0.12 + 0.88 * Math.abs(blinkAge - 0.055) / 0.055 : 1);
   const talk = pose.speaking
@@ -130,6 +141,8 @@ export const DramaPerson = ({look, pose, faces, time, seed = 0, background = fal
   const mouthFace=faces[pose.mouthFace??pose.face??"neutral"];
   const inShorts = schoolUniform || look.style === 'dimas' || look.style === 'fikri';
   const plantedFoot = (side: number) => {
+    const planted=pose.footPlant?.[side>0?'right':'left'];
+    if(planted)return planted;
     if (!pose.gait) return {z: side * step * 0.2, y: Math.max(0, -side * step) * 0.066,pitch:0};
     const cycle = (pose.gait.distance / 1.0 + (side > 0 ? 0.5 : 0)) % 1;
     const swing = Math.max(0, (cycle - 0.5) / 0.5);
@@ -141,11 +154,12 @@ export const DramaPerson = ({look, pose, faces, time, seed = 0, background = fal
   };
   return (
     <group position={[pose.at[0],pose.at[1]+(holding?0:pose.reactionLift??0),pose.at[2]]} rotation={[0, pose.yaw, 0]} scale={pose.scale ?? 1}>
-      <group position={[holding ? 0 : step * .026, (holding ? 0 : Math.abs(step) * .047) + breath - seated, 0]}
-        rotation={[holding ? 0 : (pose.lean ?? 0)+speakLean, 0, holding ? 0 : sway*.85-step*.035]}>
+      <group position={[holding ? 0 : pose.weightShift??step*.026, (holding ? 0 : Math.abs(step) * (pose.footPlant ? .025 : .047)) + breath - seated, 0]}
+        rotation={[holding ? 0 : (pose.lean ?? 0)+speakLean, 0, holding ? 0 : pose.bodyRoll??sway*.85-step*.035]}>
         <Outfit look={look} schoolUniform={schoolUniform} />
+        {accessories?.chest}
         <group position={[0, 2.25, 0.027]}
-          rotation={[(pose.nod ?? 0) + (pose.speechAmount??0)*.014*Math.sin(time*5.1+seed), (pose.look ?? 0) + Math.sin(time * 2.7 + seed) * 0.025, (pose.tilt ?? 0) - sway * 2]}>
+          rotation={[(pose.nod ?? 0) + (pose.speechAmount??0)*.014*Math.sin(time*5.1+seed), (pose.look ?? 0) + (pose.headLead??0) + Math.sin(time * 2.7 + seed) * 0.025, (pose.tilt ?? 0) - sway * 2]}>
           <Box size={[0.84, 0.82, 0.73]} color={look.skin} radius={0.18} castShadow />
           <Box size={[0.12, 0.105, 0.09]} position={[0, -0.06, 0.382]} color={look.skin} radius={0.04} />
           {look.style !== 'hijab' && [-1, 1].map((side) => <Box key={side} size={[0.14, 0.23, 0.19]}
@@ -162,25 +176,27 @@ export const DramaPerson = ({look, pose, faces, time, seed = 0, background = fal
           {(pose.tear??0)>.01&&<mesh position={[-.172,.018-(pose.tear??0)*.115,.374]} scale={[.034,.062,.012]}>
             <sphereGeometry args={[1,16,12]}/><meshBasicMaterial color="#b4e3fb" transparent opacity={Math.min(.8,(pose.tear??0)*3)} depthWrite={false}/>
           </mesh>}
-          <Hair look={look} />
+          <Hair look={look} longHair={longHair}/>
+          {accessories?.head}
         </group>
         {[-1, 1].map((side) => (
           <group key={side}>
             {background ? <Box size={[0.22, 0.59, 0.24]} position={[side * 0.49, 1.52, 0]} color={look.top} radius={0.052} />
-              : <Arm side={side} look={look} pose={side === 1 ? pose.right : pose.left} sweep={pose.gait ? plantedFoot(-side).z*.96/side : .025*Math.sin(time*2.2+seed+side)} sway={sway} />}
+              : <Arm side={side} look={look} wrist={side===-1?accessories?.wrist:undefined} pose={side === 1 ? pose.right : pose.left} sweep={pose.gait ? plantedFoot(-side).z*.96/side : .025*Math.sin(time*2.2+seed+side)} sway={sway} />}
           </group>
         ))}
       </group>
       {[-1, 1].map((side) => {
-        const foot = pose.seated ? {z: .42, y: 0,pitch:0} : plantedFoot(side);
+        const foot = pose.seated ? {z: pose.benchSeated ? .69 : .42 * (pose.seatAmount ?? 1), y: 0,pitch:0} : plantedFoot(side);
         const x = side * 0.19;
-        const knee: Vec3 = [x, 0.56 + foot.y * 0.29 + seated * 0.46, foot.z * 0.55 + 0.042 + foot.y * 0.6 + seated * 0.57];
-        const ankle: Vec3 = [x, 0.15 + foot.y, foot.z];
+        const footX=pose.footPlant?.[side>0?'right':'left'].x??x;
+        const knee: Vec3 = pose.benchSeated ? [x,.88,.68] : [x+(footX-x)*.55, 0.56 + foot.y * 0.29 + seated * 0.46, foot.z * 0.55 + 0.042 + foot.y * 0.6 + seated * 0.57];
+        const ankle: Vec3 = [footX, 0.15 + foot.y, foot.z];
         return (
           <group key={side}>
-            <Segment from={[x + step * 0.018, 1.07 + breath + (holding?0:Math.abs(step)*.047) - seated, 0]} to={knee} width={0.299} color={look.bottoms} />
+            <Segment from={[x + (holding?0:pose.weightShift??step*.018), 1.07 + breath + (holding?0:Math.abs(step)*(pose.footPlant ? .025 : .047)) - seated, 0]} to={knee} width={0.299} color={look.bottoms} />
             <Segment from={knee} to={ankle} width={inShorts ? 0.221 : 0.268} color={inShorts ? look.skin : look.bottoms} />
-            <group position={[x,.10+foot.y,foot.z+.072]} rotation={[foot.pitch,0,0]}>
+            <group position={[footX,.10+foot.y,foot.z+.072]} rotation={[foot.pitch,pose.footPlant?.[side>0?'right':'left'].yaw??0,0]}>
               <Box size={[.347,.19,.48]} position={[0,.013,0]} color={look.shoes} radius={.061}/>
               <Box size={[.352,.05,.485]} position={[0,-.060,.004]} color="#eee2cd" radius={.022}/>
             </group>

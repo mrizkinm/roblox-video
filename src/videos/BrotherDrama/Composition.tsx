@@ -14,7 +14,10 @@ export const BrotherDramaComposition=()=>{
  const cameraView:Shot=shot.id==='denial' ? {...shot,from:[.10,2.48,4.75],to:[.10,2.42,4.16],lookAt:[.20,1.48,.24],fov:47} : shot.id==='return-realize' ? {...shot,lookAtTo:[-.28,1.39,-.25]} : shot.id==='warm-ending'&&local>endingActionDuration(shot)*.344 ? {...shot,from:[-.69,2.52,4.85],to:[-.78,2.44,4.62],lookAt:[-.72,1.52,-.20],fov:50} : shot.id==='brother-reaction' ? {...shot,from:[-1.62,2.60,4.20],to:[-1.62,2.50,3.83],lookAt:[-1.36,1.76,-.60],fov:45} : shot.id==='regret'&&local>(shot.end-shot.start)*.467
    ? {...shot,from:[.89,2.50,4.40],to:[.90,2.39,4.17],lookAt:[.93,1.38,.23],fov:48}
    : shot.id==='hook'&&local>(shot.end-shot.start)*.482 ? {...shot,from:[.55,2.45,4.65],to:[.50,2.38,4.45],lookAt:[.35,1.43,.28],fov:50} : shot;
- const cameraShot:Shot=shot.id==='warm-ending'?{...cameraView,end:shot.start+endingActionDuration(shot)}:cameraView;
+ const actionView:Shot=shot.id==='brother-reaction'?{...cameraView,from:[-.35,3.35,3.90],to:[-.50,3.20,3.75],lookAt:[-1.88,1.46,-.58],fov:51}
+   :shot.id==='return-gift'?{...cameraView,from:[-.05,3.15,4.35],to:[-.20,3.00,4.15],lookAt:[-1.18,1.46,-.32],fov:54}
+   :shot.id==='buy-ice'?{...cameraView,from:[-.70,3.4,5.7],to:[-.40,3.25,5.4],lookAt:[-1.0,1.36,0],fov:56}:cameraView;
+ const cameraShot:Shot=shot.id==='warm-ending'?{...actionView,end:shot.start+endingActionDuration(shot)}:actionView;
  const caption=captionAt(shot,frame);
  const closingStart=shot.end-shot.start-3.55;
  const closingOpacity=shot.id==='warm-ending'&&local>=closingStart

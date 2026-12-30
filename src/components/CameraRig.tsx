@@ -12,8 +12,9 @@ export function lerpPosition(from: Vec3, to: Vec3, progress: number): Vec3 {
   ];
 }
 
-export function useShotTime(shot: Shot) {
-  const frame = useCurrentFrame();
+export function useShotTime(shot: Shot, frameOverride?: number) {
+  const currentFrame = useCurrentFrame();
+  const frame = frameOverride ?? currentFrame;
   const {fps} = useVideoConfig();
   const start = atFrame(shot.start, fps);
   const last = atFrame(shot.end, fps) - 1;
@@ -34,10 +35,10 @@ function reactionView(shot:Shot,p:number): Pick<Shot,'from'|'to'|'lookAt'|'lookA
   if(shot.id==='key-handoff'&&p>.89)return {from:[2.66,2.05,.75],to:[2.54,2.02,.75],lookAt:[.79,1.52,.34],fov:58};
   return null;
 }
-export const CameraRig = ({shot, zoom = 1, filmOffset = 0, expressive=false}: {shot: Shot; zoom?: number; filmOffset?: number; expressive?:boolean}) => {
+export const CameraRig = ({shot, zoom = 1, filmOffset = 0, expressive=false, frameOverride}: {shot: Shot; zoom?: number; filmOffset?: number; expressive?:boolean; frameOverride?:number}) => {
   const camera = useThree((state) => state.camera);
   const invalidate = useThree((state) => state.invalidate);
-  const {seconds, progress} = useShotTime(shot);
+  const {seconds, progress} = useShotTime(shot,frameOverride);
 
   useLayoutEffect(() => {
     const reaction=expressive?reactionView(shot,progress):null;

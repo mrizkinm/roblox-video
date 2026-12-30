@@ -114,7 +114,7 @@ const Outfit = ({look,schoolUniform,homeClothes}: {look: Look; schoolUniform: bo
 export const FatherPerson = ({look, pose, faces, time, seed = 0, background = false, schoolUniform = false}: {
   look: Look; pose: FatherPose; faces: ReturnType<typeof createBazaarFaces>; time: number; seed?: number; background?: boolean; schoolUniform?: boolean;
 }) => {
-  const step = pose.gait ? Math.sin(pose.gait.distance * Math.PI * 2 / .86) * pose.gait.weight : pose.walk ?? 0;
+  const step = pose.walkBeat??(pose.gait ? Math.sin(pose.gait.distance * Math.PI * 2 / .86) * pose.gait.weight : pose.walk ?? 0);
   // A grip is solved in world space. Keep the shoulder frame still while holding
   // so breathing and torso sway cannot pull the hand away from the handle.
   const holding = Boolean(pose.contactLocked);
@@ -135,6 +135,8 @@ export const FatherPerson = ({look, pose, faces, time, seed = 0, background = fa
   const mouthFace=faces[pose.mouthFace??pose.face??"neutral"];
   const inShorts = schoolUniform || (!pose.homeClothes && (look.style === 'dimas' || look.style === 'fikri'));
   const plantedFoot = (side: number) => {
+    const planted=pose.footPlant?.[side>0?'right':'left'];
+    if(planted)return planted;
     if (!pose.gait) return {z: side * step * 0.2, y: Math.max(0, -side * step) * 0.066,pitch:0};
     const cycle = (pose.gait.distance / .86 + (side > 0 ? 0.5 : 0)) % 1;
     const swing = Math.max(0, (cycle - 0.5) / 0.5);
@@ -146,11 +148,11 @@ export const FatherPerson = ({look, pose, faces, time, seed = 0, background = fa
   };
   return (
     <group position={[pose.at[0],pose.at[1]+(holding?0:pose.reactionLift??0),pose.at[2]]} rotation={[0, pose.yaw, 0]} scale={pose.scale ?? 1}>
-      <group position={[holding ? 0 : step * .035, (holding ? 0 : Math.abs(step) * .035) + breath - seated + 1.07*(1-Math.cos(bodyPitch)), -1.07*Math.sin(bodyPitch)]}
-        rotation={[bodyPitch,holding?0:step*.038,holding?0:sway*.85-step*.052]}>
+      <group position={[holding ? 0 : pose.weightShift??step * .035, (holding ? 0 : Math.abs(step) * (pose.footPlant?.025:.035)) + breath - seated + 1.07*(1-Math.cos(bodyPitch)), -1.07*Math.sin(bodyPitch)]}
+        rotation={[bodyPitch,holding?0:step*.038,holding?0:pose.bodyRoll??sway*.85-step*.052]}>
         <Outfit look={look} schoolUniform={schoolUniform} homeClothes={pose.homeClothes} />
         <group position={[0, 2.25, 0.027]}
-          rotation={[(pose.nod ?? 0) + (pose.speechAmount??0)*.014*Math.sin(time*5.1+seed), (pose.look ?? 0) + Math.sin(time * 2.7 + seed) * 0.025, (pose.tilt ?? 0) - sway * 1.6]}>
+          rotation={[(pose.nod ?? 0) + (pose.speechAmount??0)*.014*Math.sin(time*5.1+seed), (pose.look ?? 0) + (pose.headLead??0) + Math.sin(time * 2.7 + seed) * 0.025, (pose.tilt ?? 0) - sway * 1.6]}>
           <Box size={[0.84, 0.82, 0.73]} color={look.skin} radius={0.18} castShadow />
           <Box size={[0.12, 0.105, 0.09]} position={[0, -0.06, 0.382]} color={look.skin} radius={0.04} />
           {look.style !== 'hijab' && [-1, 1].map((side) => <Box key={side} size={[0.14, 0.23, 0.19]}
@@ -179,14 +181,14 @@ export const FatherPerson = ({look, pose, faces, time, seed = 0, background = fa
       {!pose.covered&&[-1, 1].map((side) => {
         const walkFoot=plantedFoot(side);
         const foot={z:walkFoot.z*(1-sit)+.57*sit,y:walkFoot.y*(1-sit),pitch:walkFoot.pitch*(1-sit)};
-        const x = side * 0.19;
-        const knee: Vec3 = [x, (0.56 + foot.y*.29)*(1-sit)+(1.02-seated)*sit, (foot.z*.55+.042)*(1-sit)+.57*sit];
-        const ankle: Vec3 = [x, 0.15 + foot.y, foot.z];
+        const x = side * 0.19,footX=pose.footPlant?.[side>0?'right':'left'].x??x;
+        const knee: Vec3 = [x+(footX-x)*.55, (0.56 + foot.y*.29)*(1-sit)+(1.02-seated)*sit, (foot.z*.55+.042)*(1-sit)+.57*sit];
+        const ankle: Vec3 = [footX, 0.15 + foot.y, foot.z];
         return (
           <group key={side}>
-            <Segment from={[x + step * 0.018, 1.07 + breath + (holding?0:Math.abs(step)*.035) - seated, 0]} to={knee} width={0.299} color={look.bottoms} />
+            <Segment from={[x + (holding?0:pose.weightShift??step*.018), 1.07 + breath + (holding?0:Math.abs(step)*(pose.footPlant?.025:.035)) - seated, 0]} to={knee} width={0.299} color={look.bottoms} />
             <Segment from={knee} to={ankle} width={inShorts ? 0.221 : 0.268} color={inShorts ? look.skin : look.bottoms} />
-            <group position={[x,.10+foot.y,foot.z+.072]} rotation={[foot.pitch,0,0]}>
+            <group position={[footX,.10+foot.y,foot.z+.072]} rotation={[foot.pitch,pose.footPlant?.[side>0?'right':'left'].yaw??0,0]}>
               <Box size={[.347,.19,.48]} position={[0,.013,0]} color={look.shoes} radius={.061}/>
               <Box size={[.352,.05,.485]} position={[0,-.060,.004]} color="#eee2cd" radius={.022}/>
             </group>

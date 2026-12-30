@@ -1,8 +1,8 @@
 # Aku Pura-Pura Nggak Kenal Kakakku
 
-**Serial Dimas — Drama keluarga / sekolah — Storyboard v8 (29 Desember 2026)**
+**Serial Dimas — Drama keluarga / sekolah — Storyboard v9**
 
-Status: storyboard v8 diterapkan pada visual preview Remotion. VO draft dan BGM piano original telah ditambahkan; belum render MP4 final.
+Status: storyboard v9 diterapkan pada visual preview Remotion. VO draft dan BGM piano original dipertahankan, efek suara diselaraskan dengan gerak terbaru. Belum render MP4 final.
 Target revisi emosional 93,73 detik (2.812 frame), vertikal 1080 × 1920, 30 fps; timing 21 shot disesuaikan dengan durasi VO; ending ditambah jeda visual.
 Composition visual preview: `AkuPuraPuraNggakKenalKakakku`. Tetap dalam project roblox-video, terpisah dari `PintuDimasSalahTujuan`; draft episode sebelumnya tidak diubah.
 
@@ -27,22 +27,22 @@ Dimas butuh sepatu futsal baru sebelum seleksi sekolah. Kakaknya, Fikri, berjual
 | 3 | 0:05.77-0:10.33 | Medium two-shot di rumah. Fikri mendekat, melihat sepatu dan meletakkan tangan di bahu Dimas; senyum tenang, bukan sedih. Dimas mengangguk kecil. | Fikri (lembut): "Tenang, Dim. Kakak usahain penggantinya." |
 | 4 | 0:10.33-0:13.83 | Pindah ke sekolah setelah bel pulang. Wide menunjukkan gerbang, gerobak es di sisi jalan dan anak-anak lewat. Dimas melihat Fikri yang mengangkat tangan menyapa. | Dimas VO (terkejut): "Pas pulang sekolah, aku lihat Kak Fikri jualan es di gerbang." |
 | 5 | 0:13.83-0:16.60 | Medium two-shot Rafi dan Dimas. Rafi tersenyum wajar, menunjuk sebentar ke Fikri. Dimas mendadak kaku dan melirik ke arah Fikri. | Rafi (penasaran, ramah): "Dim, itu kakakmu, ya?" |
-| 6 | 0:16.60-0:19.70 | Medium close-up Dimas, alis mengernyit, pandangan menghindar, jawaban pelan tapi tegas. Fikri terlihat di latar cukup dekat untuk mendengar. | Dimas dialog (gugup): "Bukan. Aku nggak kenal." |
-| 7 | 0:19.70-0:24.10 | Reaksi Fikri: senyum menyusut, mata menunduk sesaat. Ia menarik satu es stroberi dari cooler, lalu mencoba tersenyum kepada Dimas. Kamera tidak mendramatisasi tangisan. | Dimas VO (lirih): "Dia dengar. Tapi tetap tersenyum ke arahku." |
-| 8 | 0:24.10-0:28.30 | Insert emosional: Fikri mengulurkan es stroberi kesukaan Dimas, tetapi Dimas berjalan pergi bersama Rafi. Kamera menahan tangan Fikri sebentar saat turun; es tetap di tangannya sebelum dimasukkan kembali ke cooler. | Dimas VO (menyesal): "Kakak masih nyodorin es favoritku. Aku malah pergi." |
+| 6 | 0:16.60-0:19.70 | Dimas melirik teman di sekitar gerbang, lalu menghindari tatapan Fikri dan menjawab dengan gugup. Fikri cukup dekat untuk mendengar. | Dimas dialog (gugup): "Bukan. Aku nggak kenal." |
+| 7 | 0:19.70-0:24.10 | Fikri menahan sedih sejenak, membuka cooler, mengambil es stroberi, lalu mengulurkannya ke arah Dimas. | Dimas VO (lirih): "Dia dengar. Tapi tetap tersenyum ke arahku." |
+| 8 | 0:24.10-0:28.30 | Dimas berjalan pergi bersama Rafi. Fikri menurunkan es, mengembalikannya ke cooler, lalu menutup tutupnya. | Dimas VO (menyesal): "Kakak masih nyodorin es favoritku. Aku malah pergi." |
 | 9 | 0:28.30-0:31.57 | Malam, rumah. Medium wide dari ambang pintu; Dimas memakai jaket ungu, mengambil gelas di meja dan melihat Fikri menghitung receh. Lampu rumah hangat, suara koin ringan. | Dimas VO: "Malamnya, aku lihat Kakak menghitung uang receh." |
 | 10 | 0:31.57-0:35.43 | Detail meja tangan Fikri memasukkan uang ke amplop. Tulisan "SEPATU FUTSAL DIMAS" cukup besar dan terbaca. Tidak menutup amplop dengan jari; arah tulisan menghadap kamera. Dimas terpaku. | Dimas VO (pelan, baru mengerti): "Di amplop itu ada tulisan: Sepatu futsal Dimas." |
 | 11 | 0:35.43-0:41.37 | Detail sepatu cokelat Fikri dengan tambalan kecil di sol dekat kursi, lalu medium close-up wajah Dimas menyesal. Ekspresi sedih, tidak melodramatis. | Dimas VO: "Padahal sepatunya sendiri juga sudah rusak. Aku malah malu mengakuinya." |
-| 12 | 0:41.37-0:44.37 | Esok hari, gerbang sekolah dari angle yang serupa shot 4. Dimas datang ke gerobak tetapi berhenti pada jarak beberapa langkah, melihat Rafi sedang berbincang dengan Fikri. | Dimas VO (bertekad): "Besoknya, aku datang ke gerobaknya." |
-| 13 | 0:44.37-0:47.17 | Rafi datang sebagai calon pembeli dan bertanya harga es stroberi, belum tahu hubungan Fikri dan Dimas. Dimas berhenti di kejauhan, mendengar. | Rafi: "Kak, es stroberinya berapa?" |
-| 14 | 0:47.17-0:55.13 | Fikri menjawab harga, mengenali Rafi sebagai teman Dimas, menitipkan es dan mengungkap Dimas adalah adiknya. Rafi kaget tipis lalu menerima es dengan senyum. | Kak Fikri: "Dua ribu. Oh iya, titip satu buat Dimas, ya. Dia adik Kakak, paling suka stroberi." |
+| 12 | 0:41.37-0:44.37 | Esok hari, Dimas menuju gerobak. Rafi tampak berjalan mendekati Fikri sebagai calon pembeli. Dimas berhenti untuk mendengarkan. | Dimas VO (bertekad): "Besoknya, aku datang ke gerobaknya." |
+| 13 | 0:44.37-0:47.17 | Rafi berhenti di dekat gerobak dan bertanya harga es stroberi dengan ramah. Fikri memperhatikan Rafi; Dimas mendengarkan dari jarak beberapa langkah. | Rafi: "Kak, es stroberinya berapa?" |
+| 14 | 0:47.17-0:55.13 | Fikri menjawab harga, membuka cooler, mengambil es baru, memindahkannya ke tangan kanan, lalu menitipkannya kepada Rafi. Rafi tersenyum dan menerima. Dimas melihat semuanya. | Kak Fikri: "Dua ribu. Oh iya, titip satu buat Dimas, ya. Dia adik Kakak, paling suka stroberi." |
 | 15 | 0:55.13-0:59.20 | Dimas terharu: close medium menunjukkan ekspresi menyesal, Rafi bergeser memberi ruang sambil memegang es titipan; Dimas menguatkan diri, lalu berjalan mendekati Fikri. | Dimas VO: "Aku terdiam. Es itu masih buatku." |
 | 16 | 0:59.20-1:04.43 | Medium two-shot. Dimas menunduk sedikit, menatap kakaknya, lalu mengucapkan maaf dan menawarkan bantuan. Fikri berhenti sejenak, mendengarkan; Rafi menyaksikan dari sisi mereka sambil memegang es titipan. | Dimas dialog (tulus): "Kak, maaf soal kemarin. Aku bantu jualan, ya." |
 | 17 | 1:04.43-1:09.60 | Fikri mengangguk dan tersenyum hangat, menyentuh bahu Dimas. Rafi tetap memegang es titipan, menunggu mereka selesai bicara. | Fikri (hangat): "Udah, Dim. Sini, bantu Kakak." |
 | 18 | 1:09.60-1:13.40 | Rafi mendekat beberapa langkah dan menyerahkan es titipan dari Fikri kepada Dimas; Dimas menerima dengan tangan kanan. Tidak ada kemunculan ulang. | Rafi (ramah): "Dim, ini es titipan kakakmu." |
 | 19 | 1:13.40-1:19.30 | Dimas mengakui kebohongan kemarin secara langsung kepada Rafi; Fikri mendengar. Bukan memperkenalkan orang yang sudah dikenal. | Dimas dialog (tulus): "Raf, maaf. Kemarin aku bohong. Dia kakakku." |
-| 20 | 1:19.30-1:23.70 | Rafi menerima pengakuan tanpa mengejek, lalu membeli tiga es. Fikri membuka cooler, Dimas memegang es titipannya dengan tangan kanan dan mengambil es jualan dengan tangan kiri. | Rafi (ramah): "Santai, Dim. Kak, beli tiga, ya." |
-| 21 | 1:23.70-1:33.73 | Wide/medium group. Dimas menyerahkan es jualan dengan tangan kiri kepada Rafi; es titipan tetap di tangan kanan. Fikri tersenyum. Tahan sebentar pada Dimas yang lega dan bangga. Sesudah VO selesai, tampilkan pesan singkat di atas gambar Dimas dan Fikri selama sekitar tiga detik, dengan piano lembut; tidak ada VO tambahan. | Dimas VO (lega): "Dia tetap tersenyum, seperti kemarin. Tapi kali ini, aku nggak pergi." |
+| 20 | 1:19.30-1:23.70 | Rafi membeli tiga es. Fikri membuka cooler. Dimas mendekat dan mengambil satu kemasan berisi tiga es dengan tangan kiri, sambil memegang es titipan di tangan kanan. | Rafi (ramah): "Santai, Dim. Kak, beli tiga, ya." |
+| 21 | 1:23.70-1:33.73 | Dimas menyerahkan kemasan tiga es kepada Rafi. Rafi pergi membawa pesanan. Dimas tetap memegang es titipan, lalu menerima sentuhan bahu Fikri. Pesan penutup muncul setelah VO. | Dimas VO (lega): "Dia tetap tersenyum, seperti kemarin. Tapi kali ini, aku nggak pergi." |
 
 ## Arahan pace dan kamera
 
@@ -117,8 +117,16 @@ Setelah narasi terakhir selesai, pertahankan gambar kakak-adik dan piano lembut;
 - Audio, batas kata/caption, cue kamera, foley langkah dan musik mengikuti timing baru. Pesan penutup muncul 3,55 detik sebelum akhir, setelah VO.
 - Komposisi Remotion tetap sama; tidak mengubah draft Pintu Dimas.
 
-## Revisi pace v8 (aktif)
+## Revisi pace v8
 
 - Pengguna menilai versi 86,07 detik sedikit terlalu cepat. Durasi baru 93,73 detik (2.812 frame), tetap 21 shot.
 - Dialog emosional menggunakan tempo asli tanpa atempo; bagian lain dipercepat hanya 2-6 persen. Penolakan, reaksi Fikri, pengungkapan amplop, penyesalan, permintaan maaf, dan pesan penutup mendapat jeda alami.
 - Tidak mengubah cerita, visual, properti, atau komposisi. Audio, caption, gerak, kamera, musik, dan foley tersinkron dengan timing baru.
+
+## Revisi kontinuitas v9
+
+- Dimas melirik teman di sekitar gerbang sebelum menyangkal. Rasa takut diejek disampaikan melalui akting; VO v8 dipertahankan.
+- Fikri membuka cooler, mengambil dan menawarkan es, lalu mengembalikannya saat Dimas pergi.
+- Rafi terlihat mendekati gerobak sebelum bertanya harga. Fikri mengambil es baru dan menyerahkannya kepada Rafi.
+- Pesanan tiga es tampil sebagai satu kemasan. Es titipan Dimas tetap di tangan kanan saat kemasan diserahkan dengan tangan kiri.
+- Timing VO, 21 shot, dan durasi 93,73 detik dipertahankan. Foley diselaraskan dengan gerak baru.

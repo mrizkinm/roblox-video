@@ -29,19 +29,19 @@ const Wheel=({position}:{position:Vec3})=><group position={position} rotation={[
  <mesh position={[0,.095,0]}><cylinderGeometry args={[.055,.055,.026,16]}/><meshStandardMaterial color="#838f98"/></mesh>
  </group>;
 
-export const IceCart=({open=false,display=0}:{open?:boolean;display?:number})=><group position={[-2.50,0,-.76]}>
+export const IceCart=({open=false,lid=0,display=0}:{open?:boolean;lid?:number;display?:number})=><group position={[-2.50,0,-.76]}>
  <Wheel position={[-.79,.25,.43]}/><Wheel position={[.79,.25,.43]}/>
  <Box size={[1.61,.18,.85]} position={[0,.40,0]} color="#607780" radius={.045}/>
  <Box size={[1.66,.68,.87]} position={[0,.83,0]} color="#66b6ab" radius={.06} castShadow/>
  <Box size={[1.54,.09,.79]} position={[0,1.20,0]} color="#f5f6e3" radius={.035}/>
- <group position={[0,1.245,-.38]} rotation={[open?-1.02:0,0,0]}>
+ <group position={[0,1.245,-.38]} rotation={[-1.02*(open?1:lid),0,0]}>
   <Box size={[1.63,.10,.81]} position={[0,.03,.38]} color="#eff4e1" radius={.04} />
  </group>
  <Box size={[1.36,.40,.045]} position={[0,.83,.464]} color="#fff1c8" radius={.05}/>
  <TextPanel text="ES STIK" position={[0,.88,.490]} width={1.25} height={.24} color="#385f58" font="600 100px Fredoka"/>
  <TextPanel text="STROBERI • MANGGA" position={[0,.70,.490]} width={1.27} height={.10} color="#695b64" font="600 100px Fredoka"/>
  <Box size={[.07,.13,.55]} position={[.91,.91,-.14]} color="#697d88" radius={.02}/>
- {display>0&&[-.39,0,.39].slice(0,display).map((x,i)=><IcePop key={i} position={[x,1.36,.12]} rotation={[-Math.PI/2+.10,0,.10]} flavor="stroberi"/>)}
+ {display>0&&[-.39,0,.39].slice(0,display).map((x,i)=><IcePop key={i} position={[x,1.28,.12]} rotation={[-Math.PI/2,0,0]} flavor="stroberi"/>)}
  </group>;
 
 const Tree=({x,z,h=2.8}:{x:number;z:number;h?:number})=><group position={[x,0,z]}>
